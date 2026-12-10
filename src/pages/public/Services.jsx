@@ -9,6 +9,12 @@ import Reveal from '../../components/ui/Reveal';
 import { SEO } from '../../hooks/useSEO';
 import { seoKeywords } from '../../utils/seo-keywords';
 import { generateBreadcrumbSchema, generateServiceSchema } from '../../utils/schema-generator';
+import finrouteErpImg from '../../assets/creatives/finroute-erp.jpg';
+import finrouteCollectImg from '../../assets/creatives/finroute-collect.jpg';
+import prestigeRealtyImg from '../../assets/creatives/prestige-realty.jpg';
+import krishnaVihariImg from '../../assets/creatives/krishna-vihari.jpg';
+import tossataleImg from '../../assets/creatives/tossatale.jpg';
+import vinayPortfolioImg from '../../assets/creatives/vinay-portfolio.jpg';
 
 const Services = () => {
     const { services } = useApp();
@@ -31,6 +37,15 @@ const Services = () => {
             { name: 'Home', url: '/' },
             { name: 'Services', url: '/services' },
         ]),
+    ];
+
+    const serviceVisuals = [
+        finrouteErpImg,
+        finrouteCollectImg,
+        prestigeRealtyImg,
+        krishnaVihariImg,
+        tossataleImg,
+        vinayPortfolioImg,
     ];
 
     return (
@@ -58,14 +73,30 @@ const Services = () => {
                         {activeServices.map((service, idx) => {
                             const IconComponent = Icons[service.icon] || Icons.FaCode;
 
-                            return (
+                            const serviceVisuals = [
+        finrouteErpImg,
+        finrouteCollectImg,
+        prestigeRealtyImg,
+        krishnaVihariImg,
+        tossataleImg,
+        vinayPortfolioImg,
+    ];
+
+    return (
                                 <Reveal key={service.id} delay={idx * 0.05}>
                                     <Card
                                         variant={idx === 0 ? 'rgb' : 'bento'}
                                         className="h-full group flex flex-col justify-between"
                                     >
                                         <div>
-                                            <div className="flex items-center justify-between mb-6">
+                                            <div className="mb-5 rounded-xl overflow-hidden border border-zinc-200/80 dark:border-white/10 aspect-[16/9] bg-zinc-100 dark:bg-zinc-950">
+                                                <img
+                                                    src={serviceVisuals[idx % serviceVisuals.length]}
+                                                    alt={service.title}
+                                                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                                />
+                                            </div>
+                                            <div className="flex items-center justify-between mb-4">
                                                 <div className="w-12 h-12 bg-brand-50 dark:bg-brand-500/15 border border-brand-200 dark:border-brand-400/25 rounded-xl flex items-center justify-center text-brand-600 dark:text-brand-400 text-xl transition-transform duration-300 group-hover:scale-105">
                                                     <IconComponent />
                                                 </div>

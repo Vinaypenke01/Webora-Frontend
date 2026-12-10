@@ -5,6 +5,8 @@ import Card from '../../components/ui/Card';
 import Reveal from '../../components/ui/Reveal';
 import { SEO } from '../../hooks/useSEO';
 import studioCraftImg from '../../assets/creatives/finroute-collect.jpg';
+import prestigeRealtyImg from '../../assets/creatives/prestige-realty.jpg';
+import krishnaVihariImg from '../../assets/creatives/krishna-vihari.jpg';
 
 const About = () => {
     const { settings, teamMembers } = useApp();
@@ -75,7 +77,7 @@ const About = () => {
                             </p>
                         </Reveal>
 
-                        <Reveal delay={0.1} className="lg:col-span-6">
+                        <Reveal delay={0.1} className="lg:col-span-6 space-y-4">
                             <div className="rounded-3xl overflow-hidden border border-zinc-200 dark:border-white/10 shadow-elevated bg-white dark:bg-zinc-900 p-2.5">
                                 <div className="flex items-center justify-between px-3 py-2 border-b border-zinc-100 dark:border-white/10 mb-2">
                                     <div className="flex items-center gap-1.5">
@@ -92,6 +94,22 @@ const About = () => {
                                     alt="FinRoute Collect 2.0 — Crafted by DigitalCore"
                                     className="w-full h-auto rounded-2xl object-cover"
                                 />
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 shadow-soft bg-white dark:bg-zinc-900 p-1.5 group">
+                                    <img
+                                        src={prestigeRealtyImg}
+                                        alt="Prestige Luxury Real Estate"
+                                        className="w-full aspect-[16/9] object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                </div>
+                                <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 shadow-soft bg-white dark:bg-zinc-900 p-1.5 group">
+                                    <img
+                                        src={krishnaVihariImg}
+                                        alt="Krishna Vihari Arts"
+                                        className="w-full aspect-[16/9] object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                </div>
                             </div>
                         </Reveal>
                     </div>

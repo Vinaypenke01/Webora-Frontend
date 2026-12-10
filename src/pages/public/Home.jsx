@@ -28,6 +28,9 @@ import EmptyState from '../../components/ui/EmptyState';
 import finrouteCollectImg from '../../assets/creatives/finroute-collect.jpg';
 import finrouteErpImg from '../../assets/creatives/finroute-erp.jpg';
 import tossataleImg from '../../assets/creatives/tossatale.jpg';
+import krishnaVihariImg from '../../assets/creatives/krishna-vihari.jpg';
+import prestigeRealtyImg from '../../assets/creatives/prestige-realty.jpg';
+import vinayPortfolioImg from '../../assets/creatives/vinay-portfolio.jpg';
 
 const TechAutoSlider = lazy(() => import('../../components/ui/TechAutoSlider'));
 
@@ -86,9 +89,48 @@ const Home = () => {
             image: tossataleImg,
             tags: ['Brand UI', 'Editorial', 'Dark Mode'],
         },
+        {
+            id: 'showcase-4',
+            title: 'Prestige Luxury Real Estate',
+            url: 'prestige-estates.in',
+            category: 'Luxury Property Platform',
+            description:
+                'High-conversion luxury real estate showcase with cinematic architectural hero framing, curated listings, and instant consultation booking.',
+            image: prestigeRealtyImg,
+            tags: ['Luxury UI', 'Lead Gen', 'Responsive'],
+        },
+        {
+            id: 'showcase-5',
+            title: 'Krishna Vihari Arts',
+            url: 'krishnavihariarts.com',
+            category: 'Art & Custom Gallery',
+            description:
+                'Warm editorial portfolio & commission portal for hand-painted spiritual murals, bespoke canvas art, and WhatsApp quote inquiries.',
+            image: krishnaVihariImg,
+            tags: ['Gallery UI', 'Custom Brand', 'WhatsApp CTA'],
+        },
+        {
+            id: 'showcase-6',
+            title: 'Full-Stack Developer Portfolio',
+            url: 'vinay.dev',
+            category: 'Personal Brand & Portfolio',
+            description:
+                'Interactive developer portfolio showcasing Python, Django, React, and full-stack cloud projects with clean recruiter-ready resume access.',
+            image: vinayPortfolioImg,
+            tags: ['React', 'Portfolio', 'Interactive'],
+        },
     ];
 
-    const activeShowcase = signatureShowcase[activeShowcaseIdx];
+    const heroShowcases = signatureShowcase.slice(0, 3);
+    const activeShowcase = heroShowcases[activeShowcaseIdx];
+    const servicePreviewImages = [
+        finrouteErpImg,
+        prestigeRealtyImg,
+        krishnaVihariImg,
+        tossataleImg,
+        finrouteCollectImg,
+        vinayPortfolioImg,
+    ];
 
     const faqs = [
         {
@@ -236,7 +278,7 @@ const Home = () => {
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        {signatureShowcase.map((item, index) => (
+                                        {heroShowcases.map((item, index) => (
                                             <button
                                                 key={item.id}
                                                 type="button"
@@ -363,6 +405,7 @@ const Home = () => {
                         {services.slice(0, 6).map((service, idx) => {
                             const IconComponent = Icons[service.icon] || Icons.FaCode;
                             const isFeatured = idx === 0;
+                            const previewImg = servicePreviewImages[idx % servicePreviewImages.length];
 
                             return (
                                 <Reveal
@@ -374,32 +417,51 @@ const Home = () => {
                                         variant={isFeatured ? 'rgb' : 'bento'}
                                         className="h-full group"
                                     >
-                                        <div className="flex flex-col h-full justify-between">
-                                            <div>
-                                                <div className="flex items-center justify-between mb-6">
-                                                    <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-200/80 dark:border-brand-400/25 flex items-center justify-center text-brand-600 dark:text-brand-400 text-xl transition-transform duration-300 group-hover:scale-105">
-                                                        <IconComponent />
+                                        <div
+                                            className={`flex flex-col h-full justify-between gap-6 ${
+                                                isFeatured ? 'md:flex-row md:items-center' : ''
+                                            }`}
+                                        >
+                                            <div className={isFeatured ? 'md:w-1/2 flex flex-col justify-between h-full' : ''}>
+                                                <div>
+                                                    <div className="flex items-center justify-between mb-5">
+                                                        <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-200/80 dark:border-brand-400/25 flex items-center justify-center text-brand-600 dark:text-brand-400 text-xl transition-transform duration-300 group-hover:scale-105">
+                                                            <IconComponent />
+                                                        </div>
+                                                        <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+                                                            0{idx + 1}
+                                                        </span>
                                                     </div>
-                                                    <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                                                        0{idx + 1}
-                                                    </span>
+
+                                                    <h3 className="text-xl md:text-2xl font-heading font-bold text-zinc-950 dark:text-white mb-3 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                                        {service.title}
+                                                    </h3>
+                                                    <p className="text-zinc-600 dark:text-zinc-400 text-sm md:text-base leading-relaxed mb-5">
+                                                        {service.description}
+                                                    </p>
                                                 </div>
 
-                                                <h3 className="text-xl md:text-2xl font-heading font-bold text-zinc-950 dark:text-white mb-3 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                                                    {service.title}
-                                                </h3>
-                                                <p className="text-zinc-600 dark:text-zinc-400 text-sm md:text-base leading-relaxed mb-6">
-                                                    {service.description}
-                                                </p>
+                                                <Link
+                                                    to={`/services/${service.id}`}
+                                                    className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
+                                                >
+                                                    <span>Learn more</span>
+                                                    <FaArrowRight className="text-xs transition-transform duration-200 group-hover:translate-x-1" />
+                                                </Link>
                                             </div>
 
-                                            <Link
-                                                to={`/services/${service.id}`}
-                                                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
+                                            {/* Rich Visual Preview Inside Service Cards */}
+                                            <div
+                                                className={`${
+                                                    isFeatured ? 'md:w-1/2' : 'w-full'
+                                                } rounded-xl overflow-hidden border border-zinc-200/80 dark:border-white/10 bg-zinc-100 dark:bg-zinc-950 aspect-[16/9] shadow-sm`}
                                             >
-                                                <span>Learn more</span>
-                                                <FaArrowRight className="text-xs transition-transform duration-200 group-hover:translate-x-1" />
-                                            </Link>
+                                                <img
+                                                    src={previewImg}
+                                                    alt={`${service.title} showcase`}
+                                                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                                />
+                                            </div>
                                         </div>
                                     </Card>
                                 </Reveal>
@@ -437,6 +499,9 @@ const Home = () => {
                                     finrouteCollectImg,
                                     finrouteErpImg,
                                     tossataleImg,
+                                    prestigeRealtyImg,
+                                    krishnaVihariImg,
+                                    vinayPortfolioImg,
                                 ];
                                 const isRealProject = featuredProjects.length > 0;
                                 const targetLink = isRealProject
@@ -448,9 +513,9 @@ const Home = () => {
                                         <Card padding={false} className="group h-full flex flex-col">
                                             <div className="relative aspect-[16/9] overflow-hidden border-b border-zinc-200/80 dark:border-white/10 bg-zinc-100 dark:bg-zinc-900">
                                                 <img
-                                                    src={item.image || fallbackImages[idx % 3]}
+                                                    src={item.image || fallbackImages[idx % fallbackImages.length]}
                                                     alt={item.title}
-                                                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                                 />
                                                 <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 dark:bg-zinc-950/85 backdrop-blur-md border border-zinc-200 dark:border-white/15 text-xs font-semibold text-zinc-900 dark:text-white">
                                                     {item.category}
@@ -557,8 +622,8 @@ const Home = () => {
                                 aria-hidden="true"
                                 className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-600/25 blur-[110px]"
                             />
-                            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                                <div className="lg:col-span-2 space-y-3">
+                            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                <div className="lg:col-span-7 space-y-4">
                                     <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-brand-300 border border-white/15">
                                         Ready when you are
                                     </span>
@@ -569,19 +634,35 @@ const Home = () => {
                                         Websites, web applications, startups, or complete brand
                                         redesigns — let's build something unforgettable together.
                                     </p>
+                                    <div className="pt-2">
+                                        <Link to="/contact">
+                                            <Button
+                                                variant="rgb"
+                                                size="lg"
+                                                icon={<FaArrowRight className="text-xs" />}
+                                                iconPosition="right"
+                                            >
+                                                Get Free Consultation
+                                            </Button>
+                                        </Link>
+                                    </div>
                                 </div>
 
-                                <div className="flex lg:justify-end">
-                                    <Link to="/contact">
-                                        <Button
-                                            variant="rgb"
-                                            size="lg"
-                                            icon={<FaArrowRight className="text-xs" />}
-                                            iconPosition="right"
-                                        >
-                                            Get Free Consultation
-                                        </Button>
-                                    </Link>
+                                <div className="lg:col-span-5 hidden sm:grid grid-cols-2 gap-3">
+                                    <div className="rounded-2xl overflow-hidden border border-white/15 shadow-lg aspect-[16/10]">
+                                        <img
+                                            src={prestigeRealtyImg}
+                                            alt="Prestige Luxury Real Estate"
+                                            className="w-full h-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div className="rounded-2xl overflow-hidden border border-white/15 shadow-lg aspect-[16/10]">
+                                        <img
+                                            src={krishnaVihariImg}
+                                            alt="Krishna Vihari Arts"
+                                            className="w-full h-full object-cover object-top"
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </div>
