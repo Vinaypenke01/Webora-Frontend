@@ -5,7 +5,7 @@ import Card from '../../components/ui/Card';
 
 const PrivacyPolicy = () => {
     return (
-        <div className="min-h-screen bg-obsidian text-slate-100 pb-20">
+        <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 pb-20">
             <PageHeader
                 badge="LEGAL // DATA SECURITY"
                 title="Privacy Policy"
@@ -28,7 +28,7 @@ const PrivacyPolicy = () => {
                                 <FaShieldAlt size={26} />
                             </div>
                             <div>
-                                <h2 className="text-2xl font-heading font-bold text-white">
+                                <h2 className="text-2xl font-heading font-bold text-zinc-950 dark:text-white">
                                     Your Privacy Matters
                                 </h2>
                                 <p className="font-mono text-xs text-slate-400">
@@ -37,7 +37,7 @@ const PrivacyPolicy = () => {
                             </div>
                         </div>
 
-                        <div className="space-y-8 text-slate-300 leading-relaxed">
+                        <div className="space-y-8 text-zinc-600 dark:text-zinc-300 leading-relaxed">
                             <section>
                                 <h3 className="text-xl font-heading font-bold text-white mb-3 flex items-center gap-2.5">
                                     <FaUserSecret className="text-cyber-cyan" /> 1. Information We Collect

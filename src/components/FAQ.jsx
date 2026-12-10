@@ -20,24 +20,24 @@ const FAQ = ({ faqs, title = 'Frequently Asked Questions', className = '' }) => 
             />
 
             {title && (
-                <div className="text-center mb-12">
-                    <span className="cyber-badge mb-4">FAQ // KNOWLEDGE BASE</span>
-                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-white">
+                <div className="text-center mb-10">
+                    <span className="cyber-badge mb-3">FAQ</span>
+                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-zinc-950 dark:text-white">
                         {title}
                     </h2>
                 </div>
             )}
 
-            <div className="max-w-3xl mx-auto space-y-4">
+            <div className="max-w-3xl mx-auto space-y-3">
                 {faqs.map((faq, index) => {
                     const isOpen = openIndex === index;
                     return (
                         <div
                             key={index}
-                            className={`rounded-2xl border backdrop-blur-xl transition-all duration-300 overflow-hidden ${
+                            className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                                 isOpen
-                                    ? 'bg-white/[0.06] border-cyber-cyan/50 shadow-glow-cyan'
-                                    : 'bg-white/[0.03] border-white/10 hover:border-white/25'
+                                    ? 'bg-white dark:bg-zinc-900 border-brand-500/40 shadow-soft'
+                                    : 'bg-white/80 dark:bg-zinc-900/50 border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20'
                             }`}
                         >
                             <button
@@ -46,19 +46,14 @@ const FAQ = ({ faqs, title = 'Frequently Asked Questions', className = '' }) => 
                                 aria-expanded={isOpen}
                                 aria-controls={`faq-answer-${index}`}
                             >
-                                <div className="flex items-center gap-4 flex-1">
-                                    <span className="font-mono text-xs text-cyber-cyan/80 shrink-0">
-                                        {String(index + 1).padStart(2, '0')}
-                                    </span>
-                                    <h3 className="text-base md:text-lg font-heading font-semibold text-white">
-                                        {faq.question}
-                                    </h3>
-                                </div>
+                                <h3 className="text-base md:text-lg font-heading font-semibold text-zinc-950 dark:text-white flex-1">
+                                    {faq.question}
+                                </h3>
                                 <span
-                                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-all duration-200 ${
                                         isOpen
-                                            ? 'bg-cyber-cyan/20 border-cyber-cyan/50 text-cyber-cyan rotate-180'
-                                            : 'bg-white/[0.04] border-white/10 text-slate-400'
+                                            ? 'bg-brand-50 dark:bg-brand-500/15 border-brand-200 dark:border-brand-400/30 text-brand-600 dark:text-brand-400 rotate-180'
+                                            : 'bg-zinc-100 dark:bg-white/[0.04] border-zinc-200 dark:border-white/10 text-zinc-500 dark:text-zinc-400'
                                     }`}
                                 >
                                     <FaChevronDown className="text-xs" />
@@ -72,10 +67,10 @@ const FAQ = ({ faqs, title = 'Frequently Asked Questions', className = '' }) => 
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: 'auto', opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                                         className="overflow-hidden"
                                     >
-                                        <div className="px-6 pb-5 pt-2 text-slate-300 text-sm md:text-base leading-relaxed border-t border-white/10">
+                                        <div className="px-6 pb-5 pt-2 text-zinc-600 dark:text-zinc-400 text-sm md:text-base leading-relaxed border-t border-zinc-100 dark:border-white/10">
                                             {faq.answer}
                                         </div>
                                     </motion.div>

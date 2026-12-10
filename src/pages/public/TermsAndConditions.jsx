@@ -100,7 +100,7 @@ const TermsAndConditions = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-obsidian text-slate-100 pb-20">
+        <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 pb-20">
             <PageHeader
                 badge="LEGAL // SERVICE AGREEMENT"
                 title="Terms and Conditions"
@@ -125,13 +125,13 @@ const TermsAndConditions = () => {
                     {sections.map((section, idx) => (
                         <section
                             key={idx}
-                            className="pb-6 border-b border-white/10 last:border-b-0 last:pb-0"
+                            className="pb-6 border-b border-zinc-200 dark:border-white/10 last:border-b-0 last:pb-0"
                         >
-                            <h2 className="text-xl font-heading font-bold text-white mb-3 flex items-center gap-3">
-                                <span className="w-2 h-2 rounded-full bg-cyber-cyan shadow-glow-cyan" />
+                            <h2 className="text-xl font-heading font-bold text-zinc-950 dark:text-white mb-3 flex items-center gap-3">
+                                <span className="w-2 h-2 rounded-full bg-brand-600 dark:bg-brand-400" />
                                 <span>{section.title}</span>
                             </h2>
-                            <ul className="list-disc pl-8 text-slate-300 space-y-2 text-sm md:text-base">
+                            <ul className="list-disc pl-8 text-zinc-600 dark:text-zinc-300 space-y-2 text-sm md:text-base">
                                 {section.items.map((item, i) => (
                                     <li key={i}>{item}</li>
                                 ))}
@@ -140,12 +140,12 @@ const TermsAndConditions = () => {
                     ))}
 
                     {/* Consent CTA */}
-                    <div className="pt-8 border-t border-white/10 flex flex-col items-center text-center">
-                        <span className="cyber-badge mb-3">DIGITAL SIGNATURE</span>
-                        <h3 className="text-2xl font-heading font-bold text-white mb-3">
+                    <div className="pt-8 border-t border-zinc-200 dark:border-white/10 flex flex-col items-center text-center">
+                        <span className="cyber-badge mb-3">Digital Agreement</span>
+                        <h3 className="text-2xl font-heading font-bold text-zinc-950 dark:text-white mb-3">
                             Ready to proceed?
                         </h3>
-                        <p className="text-slate-400 mb-7 max-w-md text-sm md:text-base">
+                        <p className="text-zinc-600 dark:text-zinc-400 mb-7 max-w-md text-sm md:text-base">
                             Provide your details and formal consent to accept these terms and
                             initiate onboarding.
                         </p>

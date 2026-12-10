@@ -4,36 +4,26 @@ const AmbientBackground = ({ variant = 'default', className = '' }) => {
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
         >
-            {/* Subtle Cyber Grid */}
-            <div className="absolute inset-0 bg-cyber-grid opacity-70" />
+            {/* Architectural Subtle Grid */}
+            <div className="absolute inset-0 bg-cyber-grid opacity-80 dark:opacity-70" />
 
-            {/* Top-left Cyan / Indigo Aurora */}
+            {/* Soft Editorial Cobalt Atmospheric Wash (Top Right) */}
             <div
-                className={`absolute -top-32 -left-24 w-[420px] h-[420px] md:w-[580px] md:h-[580px] rounded-full blur-[120px] animate-aurora ${
+                className={`absolute -top-36 -right-24 w-[440px] h-[440px] md:w-[640px] md:h-[640px] rounded-full blur-[130px] animate-aurora ${
                     variant === 'hero'
-                        ? 'bg-cyber-cyan/20'
-                        : 'bg-cyber-cyan/12'
+                        ? 'bg-brand-500/[0.12] dark:bg-brand-500/[0.16]'
+                        : 'bg-brand-500/[0.08] dark:bg-brand-500/[0.12]'
                 }`}
             />
 
-            {/* Top-right Violet / Magenta Aurora */}
+            {/* Soft Indigo Secondary Wash (Bottom Left) */}
             <div
-                className={`absolute top-1/4 -right-28 w-[380px] h-[380px] md:w-[540px] md:h-[540px] rounded-full blur-[130px] animate-aurora ${
-                    variant === 'hero'
-                        ? 'bg-cyber-violet/25'
-                        : 'bg-cyber-violet/15'
-                }`}
-                style={{ animationDelay: '-5s' }}
+                className="absolute -bottom-40 -left-24 w-[400px] h-[400px] md:w-[560px] md:h-[560px] rounded-full bg-secondary-500/[0.09] dark:bg-secondary-500/[0.14] blur-[140px] animate-aurora"
+                style={{ animationDelay: '-7s' }}
             />
 
-            {/* Bottom-center Plasma Magenta Glow */}
-            <div
-                className="absolute -bottom-40 left-1/3 w-[360px] h-[360px] md:w-[500px] md:h-[500px] rounded-full bg-cyber-magenta/12 blur-[140px] animate-aurora"
-                style={{ animationDelay: '-9s' }}
-            />
-
-            {/* Subtle radial vignette */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,transparent_0%,rgba(5,7,15,0.65)_85%)]" />
+            {/* Soft Top Fade */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_0%,rgba(250,250,250,0.65)_85%)] dark:bg-[radial-gradient(ellipse_at_50%_0%,transparent_0%,rgba(9,9,11,0.7)_85%)]" />
         </div>
     );
 };

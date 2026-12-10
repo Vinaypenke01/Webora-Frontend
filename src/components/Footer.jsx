@@ -8,10 +8,9 @@ import {
     FaEnvelope,
     FaPhone,
     FaMapMarkerAlt,
-    FaArrowRight,
 } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
-import logo from '../assets/logo.png';
+import BrandLogo from './ui/BrandLogo';
 
 const Footer = () => {
     const { settings } = useApp();
@@ -42,45 +41,31 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="relative bg-obsidian-400 border-t border-white/10 overflow-hidden">
-            {/* Top RGB Accent Line */}
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-cyber-cyan via-50% to-transparent opacity-70" />
-
-            {/* Subtle Footer Ambient Glow */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 w-[640px] h-[260px] rounded-full bg-cyber-indigo/15 blur-[120px]"
-            />
-
-            <div className="container-custom py-16 md:py-20 relative z-10">
-                {/* Main Footer Grid */}
+        <footer className="bg-white dark:bg-[#0B0B0E] border-t border-zinc-200 dark:border-white/10 transition-colors duration-300">
+            <div className="container-custom py-16 md:py-20">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
-                    {/* Brand Column */}
+                    {/* Brand */}
                     <div className="space-y-5">
-                        <img
-                            src={logo}
-                            alt="Digital Core"
-                            className="h-14 w-auto object-contain brightness-110"
-                        />
-                        <p className="text-slate-400 text-sm leading-relaxed">
+                        <BrandLogo size="md" showTagline />
+                        <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
                             {settings.tagline ||
-                                'Engineering futuristic web experiences, scalable platforms, and high-impact digital products.'}
+                                'Design-led web engineering studio crafting fast, scalable digital products for ambitious teams.'}
                         </p>
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 font-mono text-xs text-cyber-mint">
-                            <span className="w-2 h-2 rounded-full bg-cyber-mint animate-pulse" />
-                            <span>Available for new projects</span>
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-400/25 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span>Accepting new client projects</span>
                         </div>
-                        <div className="flex flex-wrap gap-2.5 pt-1">
+                        <div className="flex flex-wrap gap-2 pt-1">
                             {socialLinks.map((social, index) => (
                                 <a
                                     key={index}
                                     href={social.url || '#'}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan/50 hover:shadow-glow-cyan hover:-translate-y-0.5 transition-all"
+                                    className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/[0.05] border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-300 dark:hover:border-brand-400/40 transition-all"
                                     aria-label={social.name}
                                 >
-                                    <social.icon className="text-base" />
+                                    <social.icon className="text-sm" />
                                 </a>
                             ))}
                         </div>
@@ -88,18 +73,17 @@ const Footer = () => {
 
                     {/* Quick Links */}
                     <div>
-                        <h3 className="font-mono text-xs uppercase tracking-widest text-cyber-cyan mb-5">
-                            Navigation
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-950 dark:text-white mb-5">
+                            Company
                         </h3>
                         <ul className="space-y-3">
                             {quickLinks.map((link, index) => (
                                 <li key={index}>
                                     <Link
                                         to={link.path}
-                                        className="group inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+                                        className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-brand-600 dark:hover:text-white transition-colors"
                                     >
-                                        <FaArrowRight className="text-[10px] text-cyber-cyan/60 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                                        <span>{link.name}</span>
+                                        {link.name}
                                     </Link>
                                 </li>
                             ))}
@@ -108,18 +92,17 @@ const Footer = () => {
 
                     {/* Services */}
                     <div>
-                        <h3 className="font-mono text-xs uppercase tracking-widest text-cyber-violet mb-5">
-                            Capabilities
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-950 dark:text-white mb-5">
+                            Services
                         </h3>
                         <ul className="space-y-3">
                             {services.map((service, index) => (
                                 <li key={index}>
                                     <Link
                                         to={service.path}
-                                        className="group inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+                                        className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-brand-600 dark:hover:text-white transition-colors"
                                     >
-                                        <FaArrowRight className="text-[10px] text-cyber-violet/70 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                                        <span>{service.name}</span>
+                                        {service.name}
                                     </Link>
                                 </li>
                             ))}
@@ -128,31 +111,25 @@ const Footer = () => {
 
                     {/* Contact Info */}
                     <div>
-                        <h3 className="font-mono text-xs uppercase tracking-widest text-cyber-magenta mb-5">
-                            Connect
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-950 dark:text-white mb-5">
+                            Contact
                         </h3>
-                        <ul className="space-y-4 text-sm">
+                        <ul className="space-y-3.5 text-sm">
                             <li className="flex items-start gap-3">
-                                <span className="w-8 h-8 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/25 flex items-center justify-center text-cyber-cyan shrink-0 mt-0.5">
-                                    <FaEnvelope className="text-xs" />
-                                </span>
-                                <span className="text-slate-300 break-all">
+                                <FaEnvelope className="text-brand-600 dark:text-brand-400 mt-1 shrink-0" />
+                                <span className="text-zinc-600 dark:text-zinc-400 break-all">
                                     {settings.email || 'info@digitalcore.co.in'}
                                 </span>
                             </li>
                             <li className="flex items-start gap-3">
-                                <span className="w-8 h-8 rounded-lg bg-cyber-violet/10 border border-cyber-violet/25 flex items-center justify-center text-cyber-violet shrink-0 mt-0.5">
-                                    <FaPhone className="text-xs" />
-                                </span>
-                                <span className="text-slate-300">
+                                <FaPhone className="text-brand-600 dark:text-brand-400 mt-1 shrink-0" />
+                                <span className="text-zinc-600 dark:text-zinc-400">
                                     {settings.phone || '+91 00000 00000'}
                                 </span>
                             </li>
                             <li className="flex items-start gap-3">
-                                <span className="w-8 h-8 rounded-lg bg-cyber-magenta/10 border border-cyber-magenta/25 flex items-center justify-center text-cyber-magenta shrink-0 mt-0.5">
-                                    <FaMapMarkerAlt className="text-xs" />
-                                </span>
-                                <span className="text-slate-300">
+                                <FaMapMarkerAlt className="text-brand-600 dark:text-brand-400 mt-1 shrink-0" />
+                                <span className="text-zinc-600 dark:text-zinc-400">
                                     {settings.address || 'India'}
                                 </span>
                             </li>
@@ -160,27 +137,27 @@ const Footer = () => {
                     </div>
                 </div>
 
-                {/* Bottom Bar */}
-                <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="font-mono text-xs text-slate-500">
-                        © {new Date().getFullYear()} {settings.companyName || 'Digital Core'}. All rights reserved.
+                <div className="border-t border-zinc-200 dark:border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+                    <p>
+                        © {new Date().getFullYear()} {settings.companyName || 'Digital Core'}. All
+                        rights reserved.
                     </p>
-                    <div className="flex flex-wrap items-center gap-6 text-xs font-mono">
+                    <div className="flex flex-wrap items-center gap-6">
                         <Link
                             to="/admin/login"
-                            className="text-slate-400 hover:text-cyber-cyan transition-colors"
+                            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                         >
-                            Admin Console
+                            Admin Portal
                         </Link>
                         <Link
                             to="/privacy-policy"
-                            className="text-slate-400 hover:text-cyber-cyan transition-colors"
+                            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                         >
                             Privacy Policy
                         </Link>
                         <Link
                             to="/terms-and-conditions"
-                            className="text-slate-400 hover:text-cyber-cyan transition-colors"
+                            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                         >
                             Terms & Conditions
                         </Link>

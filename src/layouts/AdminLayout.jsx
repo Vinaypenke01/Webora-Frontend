@@ -17,7 +17,8 @@ import {
     FaTimes,
     FaExternalLinkAlt,
 } from 'react-icons/fa';
-import logo from '../assets/logo.png';
+import BrandLogo from '../components/ui/BrandLogo';
+import ThemeToggle from '../components/ui/ThemeToggle';
 
 const AdminLayout = () => {
     const { logout, user } = useAuth();
@@ -46,12 +47,8 @@ const AdminLayout = () => {
         <>
             <div className="p-6 flex-1 overflow-y-auto">
                 <div className="flex items-center justify-between mb-8">
-                    <Link to="/admin/dashboard" className="flex items-center gap-3">
-                        <img
-                            src={logo}
-                            alt="Digital Core"
-                            className="h-11 w-auto object-contain brightness-110"
-                        />
+                    <Link to="/admin/dashboard" className="flex items-center">
+                        <BrandLogo size="sm" />
                     </Link>
                     <button
                         onClick={() => setSidebarOpen(false)}
@@ -150,6 +147,7 @@ const AdminLayout = () => {
                     </div>
 
                     <div className="flex items-center gap-3">
+                        <ThemeToggle />
                         <span className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 font-mono text-xs text-cyber-mint">
                             <span className="w-2 h-2 rounded-full bg-cyber-mint animate-pulse" />
                             ONLINE

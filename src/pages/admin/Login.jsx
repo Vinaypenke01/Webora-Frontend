@@ -4,16 +4,14 @@ import { useAuth } from '../../context/AuthContext';
 import Button from '../../components/ui/Button';
 import Alert from '../../components/ui/Alert';
 import AmbientBackground from '../../components/ui/AmbientBackground';
+import BrandLogo from '../../components/ui/BrandLogo';
+import ThemeToggle from '../../components/ui/ThemeToggle';
 import { FaEye, FaEyeSlash, FaArrowLeft } from 'react-icons/fa';
-import logo from '../../assets/logo.png';
 
 const Login = () => {
     const navigate = useNavigate();
     const { login } = useAuth();
-    const [formData, setFormData] = useState({
-        email: '',
-        password: '',
-    });
+    const [formData, setFormData] = useState({ email: '', password: '' });
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
@@ -40,28 +38,28 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen relative bg-obsidian flex items-center justify-center p-4 overflow-hidden">
+        <div className="min-h-screen relative bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center p-4 overflow-hidden">
             <AmbientBackground variant="hero" />
 
-            <div className="relative z-10 max-w-md w-full rgb-border bg-obsidian-300/90 backdrop-blur-2xl rounded-3xl shadow-glow-rgb p-8">
-                <button
-                    onClick={() => navigate('/')}
-                    className="mb-6 text-slate-400 hover:text-cyber-cyan transition-colors inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider group"
-                >
-                    <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
-                    Back to Home
-                </button>
+            <div className="relative z-10 max-w-md w-full bg-white dark:bg-zinc-900/90 backdrop-blur-2xl border border-zinc-200 dark:border-white/15 rounded-3xl shadow-elevated p-8">
+                <div className="flex items-center justify-between mb-6">
+                    <button
+                        onClick={() => navigate('/')}
+                        className="text-zinc-500 dark:text-zinc-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors inline-flex items-center gap-2 text-xs font-semibold group"
+                    >
+                        <FaArrowLeft className="group-hover:-translate-x-0.5 transition-transform" />
+                        Back to Home
+                    </button>
+                    <ThemeToggle />
+                </div>
 
-                <div className="text-center mb-8">
-                    <img
-                        src={logo}
-                        alt="Digital Core"
-                        className="h-14 mx-auto mb-4 brightness-110"
-                    />
-                    <span className="cyber-badge mb-3">AUTHORIZED ACCESS</span>
-                    <h2 className="text-3xl font-heading font-bold text-white">Admin Console</h2>
-                    <p className="text-slate-400 text-sm mt-1.5">
-                        Authenticate to manage DigitalCore systems
+                <div className="text-center mb-8 flex flex-col items-center">
+                    <BrandLogo size="md" className="mb-4" />
+                    <h2 className="text-2xl font-heading font-bold text-zinc-950 dark:text-white">
+                        Admin Portal
+                    </h2>
+                    <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">
+                        Sign in to manage DigitalCore content
                     </p>
                 </div>
 
@@ -80,7 +78,7 @@ const Login = () => {
                     <div>
                         <label
                             htmlFor="email"
-                            className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                            className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2"
                         >
                             Email
                         </label>
@@ -99,7 +97,7 @@ const Login = () => {
                     <div>
                         <label
                             htmlFor="password"
-                            className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                            className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2"
                         >
                             Password
                         </label>
@@ -117,7 +115,7 @@ const Login = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyber-cyan transition-colors"
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                             >
                                 {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
@@ -127,7 +125,7 @@ const Login = () => {
 
                     <Button
                         type="submit"
-                        variant="primary"
+                        variant="rgb"
                         size="lg"
                         loading={loading}
                         className="w-full"

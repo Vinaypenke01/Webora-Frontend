@@ -37,7 +37,7 @@ const ServiceDetail = () => {
         .slice(0, 3);
 
     return (
-        <div className="bg-obsidian text-slate-100">
+        <div className="bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100">
             <PageHeader
                 badge="SERVICE SPECIFICATION"
                 title={service.title}
@@ -59,10 +59,10 @@ const ServiceDetail = () => {
                                     <IconComponent className="text-3xl text-cyber-cyan" />
                                 </div>
                                 <div>
-                                    <h2 className="text-2xl font-heading font-bold text-white mb-3">
+                                    <h2 className="text-2xl font-heading font-bold text-zinc-950 dark:text-white mb-3">
                                         Overview
                                     </h2>
-                                    <p className="text-slate-300 text-base md:text-lg leading-relaxed">
+                                    <p className="text-zinc-600 dark:text-zinc-300 text-base md:text-lg leading-relaxed">
                                         {service.description}
                                     </p>
                                 </div>
@@ -71,17 +71,17 @@ const ServiceDetail = () => {
 
                         {/* Benefits */}
                         <div>
-                            <h3 className="text-2xl md:text-3xl font-heading font-bold text-white mb-6">
+                            <h3 className="text-2xl md:text-3xl font-heading font-bold text-zinc-950 dark:text-white mb-6">
                                 What You Get
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {service.benefits?.map((benefit, index) => (
                                     <div
                                         key={index}
-                                        className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/10"
+                                        className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10"
                                     >
-                                        <Icons.FaCheckCircle className="text-cyber-mint mt-1 shrink-0" />
-                                        <span className="text-slate-200 text-sm md:text-base">
+                                        <Icons.FaCheckCircle className="text-emerald-600 dark:text-emerald-400 mt-1 shrink-0" />
+                                        <span className="text-zinc-700 dark:text-zinc-200 text-sm md:text-base">
                                             {benefit}
                                         </span>
                                     </div>

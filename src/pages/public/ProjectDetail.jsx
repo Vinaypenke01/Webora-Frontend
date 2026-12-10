@@ -37,7 +37,7 @@ const ProjectDetail = () => {
         : [];
 
     return (
-        <div className="bg-obsidian text-slate-100">
+        <div className="bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100">
             <PageHeader
                 badge={project.category?.toUpperCase()}
                 title={project.title}
@@ -65,10 +65,10 @@ const ProjectDetail = () => {
                             {/* Main Content */}
                             <div className="lg:col-span-2 space-y-8">
                                 <div>
-                                    <h2 className="text-3xl font-heading font-bold text-white mb-4">
+                                    <h2 className="text-3xl font-heading font-bold text-zinc-950 dark:text-white mb-4">
                                         Project Overview
                                     </h2>
-                                    <p className="text-slate-300 text-base md:text-lg leading-relaxed">
+                                    <p className="text-zinc-600 dark:text-zinc-300 text-base md:text-lg leading-relaxed">
                                         {project.description}
                                     </p>
                                 </div>

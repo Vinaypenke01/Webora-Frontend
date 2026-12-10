@@ -1,33 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@property --rgb-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes spinRgbAngle {
-  from {
-    --rgb-angle: 0deg;
-  }
-  to {
-    --rgb-angle: 360deg;
-  }
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #05070F;
+    background-color: #FAFAFA;
+  }
+
+  html.dark {
+    background-color: #09090B;
     color-scheme: dark;
   }
 
   body {
-    @apply bg-obsidian text-slate-100 font-sans antialiased selection:bg-cyber-cyan/30 selection:text-white overflow-x-hidden;
+    @apply bg-[#FAFAFA] text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100 font-sans antialiased selection:bg-brand-600/20 selection:text-brand-700 dark:selection:bg-brand-500/30 dark:selection:text-white overflow-x-hidden transition-colors duration-300;
   }
 
   h1,
@@ -36,200 +25,124 @@
   h4,
   h5,
   h6 {
-    @apply font-heading font-bold tracking-tight text-white;
-  }
-
-  h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl;
-  }
-
-  h2 {
-    @apply text-3xl md:text-4xl lg:text-5xl;
-  }
-
-  h3 {
-    @apply text-2xl md:text-3xl lg:text-4xl;
-  }
-
-  h4 {
-    @apply text-xl md:text-2xl;
+    @apply font-heading font-bold tracking-[-0.025em] text-zinc-950 dark:text-white;
   }
 }
 
 @layer components {
   .container-custom {
-    @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl;
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
   }
 
   .section-padding {
     @apply py-16 md:py-24 lg:py-28;
   }
 
-  /* Glassmorphism Surfaces */
+  /* Refined Architectural Surfaces (Light & Dark) */
   .glass-panel {
-    @apply bg-obsidian-200/65 backdrop-blur-xl border border-white/10 shadow-glass;
+    @apply bg-white/85 dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-soft;
   }
 
   .glass-card {
-    @apply bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass transition-all duration-300;
+    @apply bg-white dark:bg-zinc-900/70 backdrop-blur-xl border border-zinc-200/90 dark:border-white/10 rounded-2xl shadow-soft transition-all duration-300;
   }
 
   .glass-card-hover {
-    @apply hover:border-cyber-cyan/40 hover:shadow-glow-rgb hover:-translate-y-1;
+    @apply hover:border-brand-500/40 dark:hover:border-brand-400/40 hover:shadow-elevated hover:-translate-y-0.5;
   }
 
-  /* Animated RGB Conic Border */
+  /* Subtle Designer Specular Accent Border (Refined, never loud neon) */
   .rgb-border {
     position: relative;
-    z-index: 0;
+    @apply border border-brand-500/30 dark:border-brand-400/30 shadow-glow-rgb;
   }
 
-  .rgb-border::before {
-    content: "";
-    position: absolute;
-    inset: -1.5px;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: conic-gradient(
-      from var(--rgb-angle),
-      #00F0FF,
-      #6366F1,
-      #A855F7,
-      #FF2E93,
-      #00FF9D,
-      #00F0FF
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: spinRgbAngle 5s linear infinite;
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  .rgb-border-subtle::before {
-    opacity: 0.55;
-    transition: opacity 0.3s ease;
-  }
-
-  .rgb-border-subtle:hover::before {
-    opacity: 1;
-  }
-
-  /* Futuristic Buttons */
+  /* Buttons */
   .btn {
-    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian;
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-200 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950;
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-cyber-cyan via-cyber-indigo to-cyber-violet bg-[length:200%_200%] animate-rgb-flow text-white shadow-glow-rgb hover:brightness-110 hover:scale-[1.02] active:scale-[0.98];
-  }
-
-  .btn-secondary {
-    @apply bg-white/[0.05] text-white border border-white/15 backdrop-blur-md hover:bg-white/[0.1] hover:border-cyber-cyan/50 hover:shadow-glow-cyan;
-  }
-
-  .btn-accent {
-    @apply bg-gradient-to-r from-cyber-violet via-cyber-magenta to-cyber-indigo bg-[length:200%_200%] animate-rgb-flow text-white shadow-glow-magenta hover:brightness-110 hover:scale-[1.02];
+    @apply bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 shadow-soft hover:shadow-elevated active:scale-[0.98];
   }
 
   .btn-rgb {
-    @apply rgb-border bg-obsidian-300/90 text-white hover:bg-obsidian-200 hover:shadow-glow-rgb hover:scale-[1.02];
+    @apply bg-gradient-to-r from-brand-600 to-secondary-600 text-white shadow-glow-cyan hover:brightness-110 active:scale-[0.98];
   }
 
-  /* Legacy .card compatibility mapped to futuristic dark glass */
+  .btn-secondary {
+    @apply bg-white text-zinc-900 border border-zinc-200 hover:bg-zinc-50 hover:border-zinc-300 dark:bg-zinc-900 dark:text-zinc-100 dark:border-white/15 dark:hover:bg-zinc-800;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-glow-cyan hover:brightness-110;
+  }
+
   .card {
     @apply glass-card p-6;
   }
 
-  /* Futuristic Inputs */
+  /* Inputs (Light & Dark) */
   .input-field {
-    @apply w-full px-4 py-3 bg-white/[0.04] border border-white/15 rounded-xl text-white placeholder:text-slate-400 focus:bg-white/[0.07] focus:ring-2 focus:ring-cyber-cyan/60 focus:border-cyber-cyan/60 outline-none transition-all duration-200;
+    @apply w-full px-4 py-3 bg-white dark:bg-zinc-900/90 border border-zinc-300 dark:border-white/15 rounded-xl text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 dark:focus:border-brand-400 outline-none transition-all duration-200;
   }
 
-  /* RGB & Neon Text Gradients */
-  .gradient-text {
-    @apply bg-gradient-to-r from-cyber-cyan via-cyber-indigo to-cyber-magenta bg-[length:200%_auto] animate-rgb-flow bg-clip-text text-transparent;
-  }
-
+  /* Refined Editorial Gradient Text */
+  .gradient-text,
   .text-rgb-gradient {
-    @apply bg-gradient-to-r from-cyber-cyan via-cyber-violet to-cyber-magenta bg-[length:200%_auto] animate-rgb-flow bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand-600 via-secondary-600 to-accent-600 dark:from-brand-400 dark:via-secondary-400 dark:to-accent-400 bg-clip-text text-transparent;
   }
 
   .hero-gradient {
-    @apply bg-obsidian relative overflow-hidden;
+    @apply bg-[#FAFAFA] dark:bg-[#09090B] relative overflow-hidden;
   }
 
-  /* Cyber Grid & Dot Matrix Backgrounds */
+  /* Subtle Architectural Grid */
   .bg-cyber-grid {
-    background-size: 48px 48px;
+    background-size: 56px 56px;
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
   }
 
-  .bg-dot-matrix {
-    background-size: 24px 24px;
-    background-image: radial-gradient(rgba(0, 240, 255, 0.16) 1px, transparent 1px);
+  .dark .bg-cyber-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   }
 
-  /* Status Pills */
+  /* Editorial Eyebrow Pill */
   .cyber-badge {
-    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-xs font-medium tracking-wide bg-white/[0.05] border border-cyber-cyan/30 text-cyber-cyan backdrop-blur-md;
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-tight bg-brand-50 text-brand-700 border border-brand-200/80 dark:bg-brand-500/10 dark:text-brand-300 dark:border-brand-400/25;
   }
 
   .rgb-divider {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-cyber-cyan/50 via-50% to-transparent;
+    @apply h-px w-full bg-gradient-to-r from-transparent via-zinc-300 dark:via-white/15 to-transparent;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .animate-delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .animate-delay-400 {
-    animation-delay: 400ms;
-  }
-
-  .animate-delay-600 {
-    animation-delay: 600ms;
-  }
-}
-
-/* Futuristic Dark Neon Scrollbar */
+/* Clean Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #05070F;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #00F0FF, #6366F1, #A855F7);
+  background: rgba(113, 113, 122, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #00F0FF, #FF2E93);
+  background: rgba(37, 99, 235, 0.6);
 }
 
-/* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .rgb-border::before,
   .animate-aurora,
-  .animate-float,
-  .animate-rgb-flow,
-  .animate-shimmer,
-  .animate-pulse-glow {
+  .animate-float {
     animation: none !important;
   }
 }

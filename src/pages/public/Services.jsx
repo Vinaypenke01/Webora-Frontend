@@ -33,14 +33,8 @@ const Services = () => {
         ]),
     ];
 
-    const iconThemes = [
-        'from-cyber-cyan/20 to-cyber-indigo/20 border-cyber-cyan/30 text-cyber-cyan',
-        'from-cyber-violet/20 to-cyber-magenta/20 border-cyber-violet/30 text-cyber-violet',
-        'from-cyber-mint/20 to-cyber-cyan/20 border-cyber-mint/30 text-cyber-mint',
-    ];
-
     return (
-        <div className="bg-obsidian text-slate-100">
+        <div className="bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100">
             <SEO
                 title="Professional Web Development & Digital Marketing Services India | Top Solutions 2026"
                 description="Explore Digital Core's comprehensive digital services: custom web development, mobile app development, e-commerce solutions, UI/UX design, SEO services, and cloud deployment."
@@ -49,9 +43,9 @@ const Services = () => {
                 structuredData={structuredData}
             />
             <PageHeader
-                badge="CAPABILITIES // FULL STACK"
+                badge="Capabilities"
                 title="Our Services"
-                subtitle="Next-generation web development, cloud architecture, and digital engineering tailored to your growth"
+                subtitle="Full-stack web development, product design, and cloud architecture engineered for growth."
                 breadcrumbs={[
                     { name: 'Home', path: '/' },
                     { name: 'Services' },
@@ -63,7 +57,6 @@ const Services = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                         {activeServices.map((service, idx) => {
                             const IconComponent = Icons[service.icon] || Icons.FaCode;
-                            const theme = iconThemes[idx % iconThemes.length];
 
                             return (
                                 <Reveal key={service.id} delay={idx * 0.05}>
@@ -73,20 +66,18 @@ const Services = () => {
                                     >
                                         <div>
                                             <div className="flex items-center justify-between mb-6">
-                                                <div
-                                                    className={`w-14 h-14 bg-gradient-to-br border rounded-2xl flex items-center justify-center text-2xl transition-transform duration-300 group-hover:scale-110 ${theme}`}
-                                                >
+                                                <div className="w-12 h-12 bg-brand-50 dark:bg-brand-500/15 border border-brand-200 dark:border-brand-400/25 rounded-xl flex items-center justify-center text-brand-600 dark:text-brand-400 text-xl transition-transform duration-300 group-hover:scale-105">
                                                     <IconComponent />
                                                 </div>
-                                                <span className="font-mono text-xs text-slate-500">
+                                                <span className="font-mono text-xs text-zinc-400">
                                                     {String(idx + 1).padStart(2, '0')}
                                                 </span>
                                             </div>
 
-                                            <h3 className="text-2xl font-heading font-bold text-white mb-3 group-hover:text-cyber-cyan transition-colors">
+                                            <h3 className="text-xl md:text-2xl font-heading font-bold text-zinc-950 dark:text-white mb-3 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                                                 {service.title}
                                             </h3>
-                                            <p className="text-slate-400 text-sm md:text-base mb-6 leading-relaxed">
+                                            <p className="text-zinc-600 dark:text-zinc-400 text-sm md:text-base mb-6 leading-relaxed">
                                                 {service.shortDescription}
                                             </p>
 
@@ -94,9 +85,9 @@ const Services = () => {
                                                 {service.benefits?.slice(0, 3).map((benefit, index) => (
                                                     <li
                                                         key={index}
-                                                        className="flex items-start gap-2.5 text-sm text-slate-300"
+                                                        className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300"
                                                     >
-                                                        <Icons.FaCheckCircle className="text-cyber-mint mt-1 shrink-0 text-xs" />
+                                                        <Icons.FaCheckCircle className="text-emerald-600 dark:text-emerald-400 mt-1 shrink-0 text-xs" />
                                                         <span>{benefit}</span>
                                                     </li>
                                                 ))}
@@ -105,10 +96,10 @@ const Services = () => {
 
                                         <Link
                                             to={`/services/${service.id}`}
-                                            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white transition-colors"
+                                            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline"
                                         >
                                             <span>Explore Service</span>
-                                            <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+                                            <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
                                         </Link>
                                     </Card>
                                 </Reveal>
@@ -118,22 +109,20 @@ const Services = () => {
                 </div>
             </section>
 
-            {/* CTA Section */}
             <section className="pb-20">
                 <div className="container-custom">
-                    <div className="rgb-border rounded-3xl bg-obsidian-300/90 backdrop-blur-2xl p-10 md:p-14 text-center shadow-glow-rgb">
-                        <span className="cyber-badge mb-4">CUSTOM ARCHITECTURE</span>
+                    <div className="rounded-3xl bg-zinc-950 dark:bg-zinc-900 border border-zinc-800 dark:border-white/15 p-10 md:p-14 text-center shadow-elevated">
                         <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
                             Not Sure Which Service You Need?
                         </h2>
-                        <p className="text-slate-300 text-base md:text-lg mb-8 max-w-2xl mx-auto">
-                            Let's discuss your roadmap and engineer the exact solution your business needs.
+                        <p className="text-zinc-400 text-base md:text-lg mb-8 max-w-2xl mx-auto">
+                            Let's discuss your roadmap and design the exact solution your business needs.
                         </p>
                         <Link to="/contact">
                             <Button
-                                variant="primary"
+                                variant="rgb"
                                 size="lg"
-                                icon={<FaArrowRight />}
+                                icon={<FaArrowRight className="text-xs" />}
                                 iconPosition="right"
                             >
                                 Contact Us Today

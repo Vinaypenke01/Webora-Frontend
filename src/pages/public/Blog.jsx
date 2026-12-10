@@ -23,14 +23,14 @@ const Blog = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-obsidian flex items-center justify-center">
+            <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center">
                 <Loader text="Loading Articles..." />
             </div>
         );
     }
 
     return (
-        <div className="bg-obsidian text-slate-100">
+        <div className="bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100">
             <PageHeader
                 badge="JOURNAL // INSIGHTS"
                 title="Our Blog"
@@ -62,10 +62,10 @@ const Blog = () => {
                                         <span className="cyber-badge w-fit mb-4">
                                             FEATURED // {featuredBlog.category}
                                         </span>
-                                        <h2 className="text-2xl md:text-3xl font-heading font-bold text-white mb-4">
+                                        <h2 className="text-2xl md:text-3xl font-heading font-bold text-zinc-950 dark:text-white mb-4">
                                             {featuredBlog.title}
                                         </h2>
-                                        <p className="text-slate-300 mb-5 leading-relaxed">
+                                        <p className="text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed">
                                             {featuredBlog.excerpt}
                                         </p>
                                         <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400 mb-6">
@@ -112,10 +112,10 @@ const Blog = () => {
                                                     <span className="font-mono text-xs uppercase tracking-wider text-cyber-cyan">
                                                         {blog.category}
                                                     </span>
-                                                    <h3 className="text-xl font-heading font-bold text-white mt-2 mb-3 group-hover:text-cyber-cyan transition-colors">
+                                                    <h3 className="text-xl font-heading font-bold text-zinc-950 dark:text-white mt-2 mb-3 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                                                         {blog.title}
                                                     </h3>
-                                                    <p className="text-slate-400 text-sm mb-4 line-clamp-3">
+                                                    <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-4 line-clamp-3">
                                                         {blog.excerpt}
                                                     </p>
                                                 </div>

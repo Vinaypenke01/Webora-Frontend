@@ -8,6 +8,7 @@ import Pagination from '../../components/ui/Pagination';
 import EmptyState from '../../components/ui/EmptyState';
 import Loader from '../../components/ui/Loader';
 import Reveal from '../../components/ui/Reveal';
+import finrouteErpImg from '../../assets/creatives/finroute-erp.jpg';
 
 const Projects = () => {
     const { projects, loading } = useApp();
@@ -47,18 +48,18 @@ const Projects = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-obsidian flex items-center justify-center">
+            <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] flex items-center justify-center">
                 <Loader text="Loading Portfolio..." />
             </div>
         );
     }
 
     return (
-        <div className="bg-obsidian text-slate-100">
+        <div className="bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100">
             <PageHeader
-                badge="PORTFOLIO // CASE STUDIES"
-                title="Our Portfolio"
-                subtitle="Explore our recent digital launches, web applications, and custom engineering work"
+                badge="Portfolio"
+                title="Selected Work"
+                subtitle="Explore our recent websites, mobile applications, and custom enterprise platforms."
                 breadcrumbs={[
                     { name: 'Home', path: '/' },
                     { name: 'Projects' },
@@ -67,17 +68,16 @@ const Projects = () => {
 
             <section className="section-padding">
                 <div className="container-custom">
-                    {/* Filter & Search Bar */}
-                    <div className="mb-12 flex flex-col lg:flex-row items-center justify-between gap-6 p-4 rounded-2xl glass-panel">
+                    <div className="mb-12 flex flex-col lg:flex-row items-center justify-between gap-5 p-4 rounded-2xl glass-panel">
                         <div className="flex flex-wrap gap-2 justify-center">
                             {categories.map((category) => (
                                 <button
                                     key={category}
                                     onClick={() => handleCategoryChange(category)}
-                                    className={`px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all ${
+                                    className={`px-4 py-2 rounded-xl text-xs font-semibold capitalize transition-all ${
                                         selectedCategory === category
-                                            ? 'bg-gradient-to-r from-cyber-cyan to-cyber-indigo text-obsidian font-bold shadow-glow-cyan'
-                                            : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:text-white hover:border-cyber-cyan/40'
+                                            ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-soft'
+                                            : 'bg-zinc-100 dark:bg-white/[0.05] text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
                                     }`}
                                 >
                                     {category}
@@ -87,7 +87,7 @@ const Projects = () => {
                         </div>
 
                         <div className="relative w-full lg:w-80">
-                            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
+                            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm" />
                             <input
                                 type="text"
                                 placeholder="Search projects..."
@@ -98,34 +98,29 @@ const Projects = () => {
                         </div>
                     </div>
 
-                    {/* Projects Grid */}
                     {currentProjects.length > 0 ? (
                         <>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-12">
                                 {currentProjects.map((project, idx) => (
                                     <Reveal key={project.id} delay={idx * 0.05}>
                                         <Card padding={false} className="group h-full flex flex-col">
-                                            <div className="relative aspect-video overflow-hidden border-b border-white/10">
+                                            <div className="relative aspect-[16/10] overflow-hidden border-b border-zinc-200 dark:border-white/10 bg-zinc-900">
                                                 <img
-                                                    src={
-                                                        project.image ||
-                                                        'https://via.placeholder.com/600x400?text=Project'
-                                                    }
+                                                    src={project.image || finrouteErpImg}
                                                     alt={project.title}
-                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                 />
-                                                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-70" />
-                                                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-cyber-cyan/40 font-mono text-[11px] uppercase text-cyber-cyan">
+                                                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 dark:bg-zinc-950/85 backdrop-blur-md border border-zinc-200 dark:border-white/15 text-xs font-semibold capitalize text-zinc-900 dark:text-white">
                                                     {project.category}
                                                 </span>
                                             </div>
 
                                             <div className="p-6 flex-1 flex flex-col justify-between">
                                                 <div>
-                                                    <h3 className="text-xl font-heading font-bold text-white mb-2.5 group-hover:text-cyber-cyan transition-colors">
+                                                    <h3 className="text-xl font-heading font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                                                         {project.title}
                                                     </h3>
-                                                    <p className="text-slate-400 text-sm mb-5 line-clamp-2">
+                                                    <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-5 line-clamp-2">
                                                         {project.description}
                                                     </p>
                                                     <div className="flex flex-wrap gap-2 mb-5">
@@ -134,7 +129,7 @@ const Projects = () => {
                                                             .map((tech, index) => (
                                                                 <span
                                                                     key={index}
-                                                                    className="px-2.5 py-1 bg-white/[0.05] border border-white/10 rounded-lg font-mono text-[11px] text-slate-300"
+                                                                    className="px-2.5 py-1 bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200/80 dark:border-white/10 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-300"
                                                                 >
                                                                     {tech}
                                                                 </span>
@@ -144,10 +139,10 @@ const Projects = () => {
 
                                                 <Link
                                                     to={`/projects/${project.id}`}
-                                                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white transition-colors"
+                                                    className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline"
                                                 >
                                                     <span>View Details</span>
-                                                    <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+                                                    <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
                                                 </Link>
                                             </div>
                                         </Card>

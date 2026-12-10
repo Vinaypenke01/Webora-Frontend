@@ -8,16 +8,6 @@ const TechAutoSlider = ({ technologies = [] }) => {
         return [...active, ...active, ...active];
     }, [technologies]);
 
-    // Ensure dark brand colors (like #000000 for Next.js / Express) remain luminous on obsidian dark
-    const resolveGlowColor = (hex) => {
-        if (!hex) return '#00F0FF';
-        const lower = hex.toLowerCase();
-        if (lower === '#000000' || lower === '#000' || lower === '#092e20') {
-            return '#00F0FF';
-        }
-        return hex;
-    };
-
     return (
         <>
             <style>{`
@@ -27,7 +17,7 @@ const TechAutoSlider = ({ technologies = [] }) => {
                 }
 
                 .tech-infinite-scroll {
-                    animation: scroll-tech-left 32s linear infinite;
+                    animation: scroll-tech-left 34s linear infinite;
                 }
 
                 .tech-infinite-scroll:hover {
@@ -46,35 +36,42 @@ const TechAutoSlider = ({ technologies = [] }) => {
                 }
             `}</style>
 
-            <div className="w-full py-10 relative overflow-hidden">
+            <div className="w-full py-8 relative overflow-hidden">
                 <div className="relative z-10 w-full">
                     <div className="tech-scroll-container w-full">
-                        <div className="tech-infinite-scroll flex gap-5 w-max px-4">
+                        <div className="tech-infinite-scroll flex gap-4 w-max px-4">
                             {activeTechs.map((tech, index) => {
                                 const IconComponent =
                                     Icons[tech.icon] || SiIcons[tech.icon] || Icons.FaCode;
-                                const color = resolveGlowColor(tech.color);
+                                const isNeutralDark =
+                                    tech.color === '#000000' ||
+                                    tech.color === '#000' ||
+                                    tech.color?.toLowerCase() === '#092e20';
 
                                 return (
                                     <div
                                         key={`${tech.id}-${index}`}
-                                        className="group flex-shrink-0 w-44 h-40 rounded-2xl glass-card hover:border-cyber-cyan/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center p-5"
+                                        className="group flex-shrink-0 px-6 py-4 rounded-2xl bg-white dark:bg-zinc-900/75 border border-zinc-200/90 dark:border-white/10 shadow-soft hover:border-brand-500/40 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3.5"
                                     >
                                         <div
-                                            className="w-16 h-16 flex items-center justify-center mb-3 rounded-xl border border-white/10 transition-transform duration-300 group-hover:scale-110"
-                                            style={{
-                                                backgroundColor: `${color}18`,
-                                                boxShadow: `0 0 24px -6px ${color}60`,
-                                            }}
+                                            className="w-10 h-10 flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-white/[0.06] transition-transform duration-300 group-hover:scale-110"
                                         >
                                             <IconComponent
-                                                className="text-4xl"
-                                                style={{ color }}
+                                                className={`text-2xl ${
+                                                    isNeutralDark
+                                                        ? 'text-zinc-900 dark:text-white'
+                                                        : ''
+                                                }`}
+                                                style={
+                                                    isNeutralDark
+                                                        ? undefined
+                                                        : { color: tech.color }
+                                                }
                                             />
                                         </div>
-                                        <p className="font-mono text-sm font-semibold text-slate-200 group-hover:text-white text-center tracking-tight">
+                                        <span className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 whitespace-nowrap">
                                             {tech.name}
-                                        </p>
+                                        </span>
                                     </div>
                                 );
                             })}

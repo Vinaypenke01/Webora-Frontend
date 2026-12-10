@@ -71,7 +71,7 @@ const ContactForm = () => {
                 <div>
                     <label
                         htmlFor="name"
-                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                        className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2"
                     >
                         Name *
                     </label>
@@ -81,16 +81,16 @@ const ContactForm = () => {
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className={`input-field ${errors.name ? 'border-rose-500/80' : ''}`}
+                        className={`input-field ${errors.name ? 'border-rose-500' : ''}`}
                         placeholder="Your full name"
                     />
-                    {errors.name && <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>}
+                    {errors.name && <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{errors.name}</p>}
                 </div>
 
                 <div>
                     <label
                         htmlFor="email"
-                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                        className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2"
                     >
                         Email *
                     </label>
@@ -100,10 +100,10 @@ const ContactForm = () => {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className={`input-field ${errors.email ? 'border-rose-500/80' : ''}`}
+                        className={`input-field ${errors.email ? 'border-rose-500' : ''}`}
                         placeholder="you@company.com"
                     />
-                    {errors.email && <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>}
+                    {errors.email && <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{errors.email}</p>}
                 </div>
             </div>
 
@@ -111,7 +111,7 @@ const ContactForm = () => {
                 <div>
                     <label
                         htmlFor="subject"
-                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                        className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2"
                     >
                         Subject *
                     </label>
@@ -121,18 +121,18 @@ const ContactForm = () => {
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
-                        className={`input-field ${errors.subject ? 'border-rose-500/80' : ''}`}
+                        className={`input-field ${errors.subject ? 'border-rose-500' : ''}`}
                         placeholder="Web App, Redesign, SEO..."
                     />
                     {errors.subject && (
-                        <p className="mt-1.5 text-xs text-rose-400">{errors.subject}</p>
+                        <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{errors.subject}</p>
                     )}
                 </div>
 
                 <div>
                     <label
                         htmlFor="phone"
-                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                        className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2"
                     >
                         Phone (Optional)
                     </label>
@@ -142,17 +142,17 @@ const ContactForm = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className={`input-field ${errors.phone ? 'border-rose-500/80' : ''}`}
+                        className={`input-field ${errors.phone ? 'border-rose-500' : ''}`}
                         placeholder="+91 98765 43210"
                     />
-                    {errors.phone && <p className="mt-1.5 text-xs text-rose-400">{errors.phone}</p>}
+                    {errors.phone && <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{errors.phone}</p>}
                 </div>
             </div>
 
             <div>
                 <label
                     htmlFor="message"
-                    className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                    className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mb-2"
                 >
                     Project Brief *
                 </label>
@@ -162,13 +162,13 @@ const ContactForm = () => {
                     value={formData.message}
                     onChange={handleChange}
                     rows={5}
-                    className={`input-field resize-none ${errors.message ? 'border-rose-500/80' : ''}`}
+                    className={`input-field resize-none ${errors.message ? 'border-rose-500' : ''}`}
                     placeholder="Tell us about your goals, timeline, and budget..."
                 />
-                {errors.message && <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>}
+                {errors.message && <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{errors.message}</p>}
             </div>
 
-            <Button type="submit" variant="primary" size="lg" loading={loading} className="w-full">
+            <Button type="submit" variant="rgb" size="lg" loading={loading} className="w-full">
                 Send Message
             </Button>
         </form>

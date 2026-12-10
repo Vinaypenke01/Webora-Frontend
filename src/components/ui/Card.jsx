@@ -22,14 +22,14 @@ const Card = ({
     };
 
     const variantStyles = {
-        glass: 'glass-card',
-        rgb: 'rgb-border bg-obsidian-300/90 backdrop-blur-xl rounded-2xl shadow-glass',
-        bento: 'glass-card bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-transparent',
-        solid: 'bg-obsidian-200 border border-white/10 rounded-2xl shadow-glass',
+        glass: 'bg-white dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/90 dark:border-white/10 rounded-2xl shadow-soft',
+        rgb: 'bg-white dark:bg-zinc-900/85 backdrop-blur-xl border border-brand-500/35 dark:border-brand-400/35 rounded-2xl shadow-glow-rgb',
+        bento: 'bg-white dark:bg-zinc-900/70 backdrop-blur-xl border border-zinc-200/90 dark:border-white/10 rounded-2xl shadow-soft',
+        solid: 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 rounded-2xl shadow-soft',
     };
 
     const hoverStyles = hover
-        ? 'hover:border-cyber-cyan/40 hover:shadow-glow-rgb hover:-translate-y-1 transition-all duration-300'
+        ? 'hover:border-brand-500/40 dark:hover:border-brand-400/40 hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300'
         : 'transition-all duration-300';
     const paddingStyles = padding ? 'p-6' : '';
 
@@ -47,7 +47,7 @@ const Card = ({
                     className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
                     style={{
                         opacity: isHovered ? 1 : 0,
-                        background: `radial-gradient(360px circle at ${mousePos.x}px ${mousePos.y}px, rgba(0, 240, 255, 0.14), rgba(168, 85, 247, 0.06) 45%, transparent 75%)`,
+                        background: `radial-gradient(340px circle at ${mousePos.x}px ${mousePos.y}px, rgba(37, 99, 235, 0.08), transparent 70%)`,
                     }}
                 />
             )}
