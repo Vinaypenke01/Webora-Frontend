@@ -119,8 +119,8 @@ const ManageBlogs = () => {
 
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">Manage Blogs</h1>
-                    <p className="text-gray-600">Create and manage your insights and news</p>
+                    <h1 className="text-3xl font-heading font-bold text-white mb-2">Manage Blogs</h1>
+                    <p className="text-slate-400">Create and manage your insights and news</p>
                 </div>
                 <Button variant="primary" icon={<FaPlus />} onClick={() => handleOpenModal()}>
                     Add Blog
@@ -151,7 +151,7 @@ const ManageBlogs = () => {
                                                 <h3 className="text-lg font-bold mt-1 line-clamp-2">{blog.title}</h3>
                                             </div>
                                         </div>
-                                        <p className="text-gray-600 mb-4 text-sm line-clamp-3">{blog.excerpt}</p>
+                                        <p className="text-slate-400 mb-4 text-sm line-clamp-3">{blog.excerpt}</p>
                                         <div className="flex gap-2">
                                             <Button variant="outline" size="sm" icon={<FaEdit />} onClick={() => handleOpenModal(blog)}>
                                                 Edit

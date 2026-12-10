@@ -145,9 +145,9 @@ const ManageConsents = () => {
 
             {error && <Alert type="error" message={error} />}
 
-            <div className="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border">
+            <div className="flex items-center gap-4 glass-panel p-4 rounded-2xl">
                 <div className="relative flex-1">
-                    <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                         type="text"
                         placeholder="Search by name, email or business..."
@@ -168,13 +168,13 @@ const ManageConsents = () => {
                     {filteredConsents.map((consent) => (
                         <div 
                             key={consent.id} 
-                            className="bg-white rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition-shadow"
+                            className="glass-card overflow-hidden hover:border-cyber-cyan/40 transition-all"
                         >
                             <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-3">
-                                        <p className="text-sm font-medium text-gray-900">{consent.full_name}</p>
-                                        <p className="text-xs text-gray-500">{consent.business_name}</p>
+                                        <p className="text-sm font-medium text-white">{consent.full_name}</p>
+                                        <p className="text-xs text-slate-400">{consent.business_name}</p>
                                         {consent.deployment_date && (
                                             <p className="text-[10px] text-blue-600 font-semibold mt-1 flex items-center gap-1">
                                                 <FaCalendarCheck /> Deployed: {new Date(consent.deployment_date).toLocaleDateString()}
@@ -197,8 +197,8 @@ const ManageConsents = () => {
                                             </span>
                                         )}
                                     </div>
-                                    <p className="text-gray-600 font-medium">{consent.business_name}</p>
-                                    <div className="flex flex-wrap gap-4 mt-2 text-sm text-gray-500">
+                                    <p className="text-slate-300 font-medium">{consent.business_name}</p>
+                                    <div className="flex flex-wrap gap-4 mt-2 text-sm text-slate-400">
                                         <span className="flex items-center gap-1.5"><FaSearch className="text-xs" /> {consent.email}</span>
                                         <span className="flex items-center gap-1.5"><FaClock className="text-xs" /> {new Date(consent.created_at).toLocaleString()}</span>
                                     </div>
@@ -209,7 +209,7 @@ const ManageConsents = () => {
                                         <input 
                                             type="date" 
                                             className={`text-xs border rounded px-2 py-1 outline-none transition-all ${
-                                                !consent.deployment_date ? 'border-orange-300 ring-2 ring-orange-50 focus:ring-orange-200' : 'border-gray-200'
+                                                !consent.deployment_date ? 'border-amber-400/60 bg-white/5 text-white' : 'border-white/15 bg-white/5 text-white'
                                             }`}
                                             defaultValue={consent.deployment_date ? consent.deployment_date.split('T')[0] : (tempDates[consent.id] || '')}
                                             disabled={consent.status === 'ACCEPTED'}
@@ -229,7 +229,7 @@ const ManageConsents = () => {
                                         <input 
                                             type="number" 
                                             placeholder="12"
-                                            className="text-xs border rounded px-2 py-1 w-16 outline-none border-gray-200"
+                                            className="text-xs border rounded-lg px-2 py-1 w-16 outline-none border-white/15 bg-white/5 text-white"
                                             defaultValue={consent.maintenance_duration_months || (tempDurations[consent.id] || 12)}
                                             disabled={consent.status === 'ACCEPTED'}
                                             onChange={(e) => {

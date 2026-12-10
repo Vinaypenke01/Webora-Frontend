@@ -1,9 +1,9 @@
+import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { FaTrash, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { FaTrash, FaCheckCircle } from 'react-icons/fa';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Alert from '../../components/ui/Alert';
-import { useState } from 'react';
 
 const ManageMessages = () => {
     const { messages, markMessageRead, deleteMessage } = useApp();
@@ -31,46 +31,68 @@ const ManageMessages = () => {
         }
     };
 
-    const unreadMessages = messages.filter(m => !m.read);
-    const readMessages = messages.filter(m => m.read);
+    const unreadMessages = messages.filter((m) => !m.read);
+    const readMessages = messages.filter((m) => m.read);
 
     return (
-        <div>
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Manage Messages</h1>
-                <p className="text-gray-600">
-                    {unreadMessages.length} unread message{unreadMessages.length !== 1 ? 's' : ''}
+        <div className="space-y-8">
+            <div>
+                <span className="cyber-badge mb-2">INBOX // COMMUNICATIONS</span>
+                <h1 className="text-3xl font-heading font-bold text-white mb-1">Manage Messages</h1>
+                <p className="font-mono text-xs text-cyber-cyan">
+                    {unreadMessages.length} UNREAD MESSAGE{unreadMessages.length !== 1 ? 'S' : ''}
                 </p>
             </div>
 
-            {success && <Alert type="success" message={success} autoClose className="mb-6" />}
+            {success && <Alert type="success" message={success} autoClose />}
 
-            {/* Unread Messages */}
             {unreadMessages.length > 0 && (
-                <div className="mb-8">
-                    <h2 className="text-2xl font-bold mb-4">Unread Messages</h2>
+                <div className="space-y-4">
+                    <h2 className="text-xl font-heading font-bold text-white">Unread Messages</h2>
                     <div className="space-y-4">
-                        {unreadMessages.map(message => (
-                            <Card key={message.id} className="bg-blue-50 border-l-4 border-blue-500">
-                                <div className="flex justify-between items-start mb-4">
+                        {unreadMessages.map((message) => (
+                            <Card key={message.id} variant="rgb" hover={false}>
+                                <div className="flex flex-wrap justify-between items-start gap-3 mb-4">
                                     <div>
-                                        <h3 className="font-bold text-lg">{message.name}</h3>
-                                        <p className="text-gray-600">{message.email}</p>
-                                        {message.phone && <p className="text-gray-600">{message.phone}</p>}
+                                        <h3 className="font-heading font-bold text-lg text-white">
+                                            {message.name}
+                                        </h3>
+                                        <p className="font-mono text-xs text-cyber-cyan">
+                                            {message.email}
+                                        </p>
+                                        {message.phone && (
+                                            <p className="font-mono text-xs text-slate-400">
+                                                {message.phone}
+                                            </p>
+                                        )}
                                         {message.createdAt && (
-                                            <p className="text-sm text-gray-500 mt-1">
+                                            <p className="font-mono text-[11px] text-slate-500 mt-1">
                                                 {new Date(message.createdAt).toLocaleString()}
                                             </p>
                                         )}
                                     </div>
-                                    <span className="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">New</span>
+                                    <span className="px-3 py-1 bg-cyber-cyan/20 border border-cyber-cyan/40 text-cyber-cyan font-mono text-xs rounded-full">
+                                        NEW
+                                    </span>
                                 </div>
-                                <p className="text-gray-700 mb-4">{message.message}</p>
-                                <div className="flex gap-2">
-                                    <Button variant="primary" size="sm" icon={<FaCheckCircle />} onClick={() => handleMarkRead(message.id)}>
+                                <p className="text-slate-300 text-sm mb-5 leading-relaxed">
+                                    {message.message}
+                                </p>
+                                <div className="flex flex-wrap gap-2.5">
+                                    <Button
+                                        variant="primary"
+                                        size="sm"
+                                        icon={<FaCheckCircle />}
+                                        onClick={() => handleMarkRead(message.id)}
+                                    >
                                         Mark as Read
                                     </Button>
-                                    <Button variant="danger" size="sm" icon={<FaTrash />} onClick={() => handleDelete(message.id)}>
+                                    <Button
+                                        variant="danger"
+                                        size="sm"
+                                        icon={<FaTrash />}
+                                        onClick={() => handleDelete(message.id)}
+                                    >
                                         Delete
                                     </Button>
                                 </div>
@@ -80,27 +102,41 @@ const ManageMessages = () => {
                 </div>
             )}
 
-            {/* Read Messages */}
             {readMessages.length > 0 && (
-                <div>
-                    <h2 className="text-2xl font-bold mb-4">Read Messages</h2>
+                <div className="space-y-4">
+                    <h2 className="text-xl font-heading font-bold text-white">Archived / Read</h2>
                     <div className="space-y-4">
-                        {readMessages.map(message => (
-                            <Card key={message.id} className="bg-gray-50">
-                                <div className="flex justify-between items-start mb-4">
+                        {readMessages.map((message) => (
+                            <Card key={message.id} hover={false}>
+                                <div className="flex justify-between items-start mb-3">
                                     <div>
-                                        <h3 className="font-bold text-lg">{message.name}</h3>
-                                        <p className="text-gray-600">{message.email}</p>
-                                        {message.phone && <p className="text-gray-600">{message.phone}</p>}
+                                        <h3 className="font-heading font-bold text-lg text-white">
+                                            {message.name}
+                                        </h3>
+                                        <p className="font-mono text-xs text-slate-400">
+                                            {message.email}
+                                        </p>
+                                        {message.phone && (
+                                            <p className="font-mono text-xs text-slate-500">
+                                                {message.phone}
+                                            </p>
+                                        )}
                                         {message.createdAt && (
-                                            <p className="text-sm text-gray-500 mt-1">
+                                            <p className="font-mono text-[11px] text-slate-500 mt-1">
                                                 {new Date(message.createdAt).toLocaleString()}
                                             </p>
                                         )}
                                     </div>
                                 </div>
-                                <p className="text-gray-700 mb-4">{message.message}</p>
-                                <Button variant="danger" size="sm" icon={<FaTrash />} onClick={() => handleDelete(message.id)}>
+                                <p className="text-slate-300 text-sm mb-4 leading-relaxed">
+                                    {message.message}
+                                </p>
+                                <Button
+                                    variant="danger"
+                                    size="sm"
+                                    icon={<FaTrash />}
+                                    onClick={() => handleDelete(message.id)}
+                                >
                                     Delete
                                 </Button>
                             </Card>
@@ -110,8 +146,8 @@ const ManageMessages = () => {
             )}
 
             {messages.length === 0 && (
-                <Card className="text-center py-12">
-                    <p className="text-gray-500 text-lg">No messages yet</p>
+                <Card hover={false} className="text-center py-12">
+                    <p className="font-mono text-sm text-slate-500">No messages yet</p>
                 </Card>
             )}
         </div>

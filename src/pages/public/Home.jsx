@@ -1,394 +1,574 @@
 import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import { FaStar, FaArrowRight, FaCode, FaCheckCircle, FaProjectDiagram, FaQuoteLeft } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import {
+    FaStar,
+    FaArrowRight,
+    FaCheckCircle,
+    FaProjectDiagram,
+    FaQuoteLeft,
+    FaBolt,
+    FaShieldAlt,
+    FaRocket,
+} from 'react-icons/fa';
 import * as Icons from 'react-icons/fa';
-import { 
-    SiReact, 
-    SiNodedotjs, 
-    SiMongodb, 
-    SiTailwindcss, 
-    SiJavascript, 
-    SiTypescript, 
-    SiHtml5, 
-    SiCss3, 
-    SiNextdotjs, 
-    SiExpress,
-    SiFigma,
-    SiVite
-} from 'react-icons/si';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import FAQ from '../../components/FAQ';
+import AmbientBackground from '../../components/ui/AmbientBackground';
+import Reveal from '../../components/ui/Reveal';
 import { useApp } from '../../context/AppContext';
 import { SEO } from '../../hooks/useSEO';
 import { seoKeywords } from '../../utils/seo-keywords';
-import { generateBreadcrumbSchema, generateAggregateRatingSchema } from '../../utils/schema-generator';
+import {
+    generateBreadcrumbSchema,
+    generateAggregateRatingSchema,
+} from '../../utils/schema-generator';
 import EmptyState from '../../components/ui/EmptyState';
+
 const TechAutoSlider = lazy(() => import('../../components/ui/TechAutoSlider'));
 
 const Home = () => {
-    const { projects, services, testimonials, technologies, settings } = useApp();
+    const { projects, services, testimonials, technologies } = useApp();
 
-    const featuredProjects = projects.filter(p => p.featured).slice(0, 3);
-    const activeTestimonials = testimonials.filter(t => t.active).slice(0, 3);
-    const activeTechnologies = technologies.filter(t => t.active);
+    const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+    const activeTestimonials = testimonials.filter((t) => t.active).slice(0, 3);
+    const activeTechnologies = technologies.filter((t) => t.active);
 
     const staticTechnologies = [
         { id: 't1', name: 'React', icon: 'SiReact', color: '#61DAFB', active: true },
-        { id: 't2', name: 'Next.js', icon: 'SiNextdotjs', color: '#000000', active: true },
-        { id: 't3', name: 'Node.js', icon: 'SiNodedotjs', color: '#339933', active: true },
+        { id: 't2', name: 'Next.js', icon: 'SiNextdotjs', color: '#00F0FF', active: true },
+        { id: 't3', name: 'Node.js', icon: 'SiNodedotjs', color: '#00FF9D', active: true },
         { id: 't4', name: 'TypeScript', icon: 'SiTypescript', color: '#3178C6', active: true },
         { id: 't5', name: 'Tailwind CSS', icon: 'SiTailwindcss', color: '#06B6D4', active: true },
         { id: 't6', name: 'MongoDB', icon: 'SiMongodb', color: '#47A248', active: true },
         { id: 't7', name: 'JavaScript', icon: 'SiJavascript', color: '#F7DF1E', active: true },
-        { id: 't8', name: 'Express', icon: 'SiExpress', color: '#000000', active: true },
+        { id: 't8', name: 'Express', icon: 'SiExpress', color: '#A855F7', active: true },
         { id: 't9', name: 'HTML5', icon: 'SiHtml5', color: '#E34F26', active: true },
         { id: 't10', name: 'CSS3', icon: 'SiCss3', color: '#1572B6', active: true },
         { id: 't11', name: 'Vite', icon: 'SiVite', color: '#646CFF', active: true },
-        { id: 't12', name: 'Figma', icon: 'SiFigma', color: '#F24E1E', active: true },
+        { id: 't12', name: 'Figma', icon: 'SiFigma', color: '#FF2E93', active: true },
         { id: 't13', name: 'Python', icon: 'SiPython', color: '#3776AB', active: true },
-        { id: 't14', name: 'Django', icon: 'SiDjango', color: '#092E20', active: true },
-        { id: 't15', name: 'DRF', icon: 'SiDjango', color: '#092E20', active: true },
-        { id: 't16', name: 'PostgreSQL', icon: 'SiPostgresql', color: '#4169E1', active: true },
-        { id: 't17', name: 'SQL', icon: 'FaDatabase', color: '#4479A1', active: true },
+        { id: 't14', name: 'Django', icon: 'SiDjango', color: '#00FF9D', active: true },
+        { id: 't15', name: 'PostgreSQL', icon: 'SiPostgresql', color: '#4169E1', active: true },
+        { id: 't16', name: 'SQL', icon: 'FaDatabase', color: '#00F0FF', active: true },
     ];
 
-    // FAQ data for homepage
     const faqs = [
         {
-            question: "What services does Digital Core offer?",
-            answer: "Digital Core offers comprehensive digital solutions including custom web development, mobile app development (iOS & Android), e-commerce solutions, UI/UX design, digital marketing, SEO services, and cloud deployment. We specialize in modern technologies like React, Node.js, and provide end-to-end development services for businesses across India."
+            question: 'What services does Digital Core offer?',
+            answer: 'Digital Core offers comprehensive digital solutions including custom web development, mobile app development (iOS & Android), e-commerce solutions, UI/UX design, digital marketing, SEO services, and cloud deployment. We specialize in modern technologies like React, Node.js, and Django to provide end-to-end engineering for ambitious businesses.',
         },
         {
-            question: "How much does web development cost in India?",
-            answer: "Web development costs vary based on project complexity, features, and timeline. At Digital Core, we offer flexible pricing packages starting from affordable rates for small businesses to enterprise solutions. Contact us for a free consultation and custom quote tailored to your specific requirements."
+            question: 'How much does web development cost in India?',
+            answer: 'Web development costs vary based on project complexity, features, and timeline. At Digital Core, we offer flexible pricing packages starting from affordable rates for startups to enterprise-grade systems. Contact us for a free consultation and custom quote.',
         },
         {
-            question: "How long does it take to build a website?",
-            answer: "A typical website takes 2-8 weeks depending on complexity. Simple websites can be completed in 2-3 weeks, while complex e-commerce or custom web applications may take 6-12 weeks. We provide detailed timelines during project planning and ensure on-time delivery with regular updates."
+            question: 'How long does it take to build a website?',
+            answer: 'A typical website takes 2–8 weeks depending on complexity. High-impact landing sites take 2–3 weeks, while custom web applications and platforms take 6–12 weeks with transparent weekly milestones.',
         },
         {
-            question: "Do you provide SEO services?",
-            answer: "Yes! Digital Core offers comprehensive SEO services including keyword research, on-page optimization, technical SEO, link building, local SEO, and ongoing SEO maintenance. Our SEO experts use the latest 2026 strategies to help your website rank on the first page of Google and other search engines."
+            question: 'Do you provide SEO services?',
+            answer: 'Yes! Digital Core delivers technical SEO, structured Schema.org data, Core Web Vitals optimization, keyword strategy, and ongoing performance monitoring to help you rank and convert.',
         },
         {
-            question: "Do you offer support after website launch?",
-            answer: "Absolutely! We provide ongoing maintenance and support packages including bug fixes, security updates, content updates, performance monitoring, and technical support. Our team is available to ensure your website runs smoothly and stays up-to-date with the latest technologies."
-        }
+            question: 'Do you offer support after website launch?',
+            answer: 'Absolutely! We provide dedicated maintenance and support packages including security patches, uptime monitoring, feature upgrades, and priority engineering assistance.',
+        },
+    ];
+
+    const accentPods = [
+        'from-cyber-cyan/20 to-cyber-indigo/20 border-cyber-cyan/30 text-cyber-cyan',
+        'from-cyber-violet/20 to-cyber-magenta/20 border-cyber-violet/30 text-cyber-violet',
+        'from-cyber-mint/20 to-cyber-cyan/20 border-cyber-mint/30 text-cyber-mint',
     ];
 
     return (
-        <div>
-            {/* ... SEO and Hero Section ... */}
+        <div className="bg-obsidian text-slate-100">
             <SEO
                 title="Best Web Development & Digital Marketing Agency India | Digital Core"
                 description="Digital Core offers top-notch web development, app development, and UI/UX design services. Transform your digital presence with our expert services."
                 keywords={seoKeywords.getHomePageKeywords()}
-                schema={[
-                    generateBreadcrumbSchema([
-                        { name: 'Home', path: '/' }
-                    ]),
+                structuredData={[
+                    generateBreadcrumbSchema([{ name: 'Home', path: '/' }]),
                     generateAggregateRatingSchema(activeTestimonials),
                     {
-                        "@context": "https://schema.org",
-                        "@type": "ProfessionalService",
-                        "name": "Digital Core",
-                        "image": "https://digitalcore.co.in/logo.png",
-                        "description": "Professional web development agency specializing in React, Node.js, and modern web technologies.",
-                        "address": {
-                            "@type": "PostalAddress",
-                            "addressLocality": "India",
-                            "addressRegion": "India",
-                            "postalCode": "20.5937, 78.9629",
-                            "addressCountry": "IN"
+                        '@context': 'https://schema.org',
+                        '@type': 'ProfessionalService',
+                        name: 'Digital Core',
+                        image: 'https://digitalcore.co.in/logo.png',
+                        description:
+                            'Professional web development agency specializing in React, Node.js, and modern web technologies.',
+                        address: {
+                            '@type': 'PostalAddress',
+                            addressLocality: 'India',
+                            addressRegion: 'India',
+                            postalCode: '20.5937, 78.9629',
+                            addressCountry: 'IN',
                         },
-                        "priceRange": "$$"
-                    }
+                        priceRange: '$$',
+                    },
                 ]}
             />
 
-            {/* Hero Section */}
-            <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-500">
-                <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent skew-x-12 transform origin-top-right"></div>
-                <div className="absolute bottom-0 left-0 w-1/3 h-full bg-gradient-to-r from-secondary/5 to-transparent -skew-x-12 transform origin-bottom-left"></div>
+            {/* ================= HERO SECTION ================= */}
+            <section className="relative min-h-screen flex items-center pt-28 pb-20 lg:pt-32 overflow-hidden">
+                <AmbientBackground variant="hero" />
 
                 <div className="container-custom relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                        <div className="space-y-8 animate-fade-in-up">
-                            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold text-sm">
-                                🚀 Elevate Your Digital Presence
-                            </span>
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-                                Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Digital Experiences</span> That Matter
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                        {/* Left Column */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 28 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                            className="lg:col-span-7 space-y-8"
+                        >
+                            <div className="cyber-badge">
+                                <span className="w-2 h-2 rounded-full bg-cyber-cyan shadow-glow-cyan animate-pulse" />
+                                <span>NEXT-GEN DIGITAL ENGINEERING // 2026</span>
+                            </div>
+
+                            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-heading font-bold leading-[1.08] tracking-tight">
+                                Building{' '}
+                                <span className="text-rgb-gradient">Futuristic Digital</span>{' '}
+                                Experiences That Scale
                             </h1>
-                            <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
-                                We craft stunning websites, powerful applications, and intuitive designs that drive growth and engage users.
+
+                            <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-xl leading-relaxed">
+                                We engineer high-velocity web platforms, intelligent applications,
+                                and precision UI/UX systems designed to captivate users and
+                                accelerate business growth.
                             </p>
-                            <div className="flex flex-wrap gap-4">
+
+                            <div className="flex flex-wrap gap-4 pt-2">
                                 <Link to="/contact">
-                                    <Button variant="primary" size="lg" icon={<FaArrowRight />} iconPosition="right">
+                                    <Button
+                                        variant="rgb"
+                                        size="lg"
+                                        icon={<FaArrowRight className="text-cyber-cyan" />}
+                                        iconPosition="right"
+                                    >
                                         Start Your Project
                                     </Button>
                                 </Link>
                                 <Link to="/projects">
-                                    <Button variant="outline" size="lg">
-                                        View Our Work
+                                    <Button variant="glass" size="lg">
+                                        Explore Our Work
                                     </Button>
                                 </Link>
                             </div>
 
-                            <div className="flex items-center gap-8 pt-8 border-t border-gray-100">
+                            {/* Telemetry Metrics Strip */}
+                            <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/10 max-w-lg">
                                 <div>
-                                    <h4 className="text-3xl font-bold text-gray-900">50+</h4>
-                                    <p className="text-gray-500 text-sm">Projects Completed</p>
+                                    <p className="font-mono text-2xl sm:text-3xl font-bold text-white">
+                                        50<span className="text-cyber-cyan">+</span>
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                                        Projects Shipped
+                                    </p>
                                 </div>
                                 <div>
-                                    <h4 className="text-3xl font-bold text-gray-900">30+</h4>
-                                    <p className="text-gray-500 text-sm">Happy Clients</p>
+                                    <p className="font-mono text-2xl sm:text-3xl font-bold text-white">
+                                        30<span className="text-cyber-violet">+</span>
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                                        Global Clients
+                                    </p>
                                 </div>
                                 <div>
-                                    <h4 className="text-3xl font-bold text-gray-900">5★</h4>
-                                    <p className="text-gray-500 text-sm">Client Rating</p>
+                                    <p className="font-mono text-2xl sm:text-3xl font-bold text-white">
+                                        5.0<span className="text-cyber-magenta">★</span>
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                                        Client Rating
+                                    </p>
                                 </div>
                             </div>
-                        </div>
+                        </motion.div>
 
-                        <div className="relative animate-fade-in hidden lg:block">
-                            <div className="relative z-10 bg-white p-4 rounded-2xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                                <img
-                                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                    alt="Web Development Dashboard"
-                                    className="rounded-xl w-full h-auto"
-                                />
-                                <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg animate-bounce-slow">
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
-                                            <FaCheckCircle />
+                        {/* Right Column — Interactive Futuristic Glass HUD */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                            className="lg:col-span-5 relative hidden lg:block"
+                        >
+                            {/* Outer RGB Halo */}
+                            <div className="absolute -inset-6 bg-gradient-to-tr from-cyber-cyan/20 via-cyber-violet/20 to-cyber-magenta/20 rounded-3xl blur-3xl opacity-70 animate-pulse-glow" />
+
+                            <div className="relative rgb-border bg-obsidian-300/90 backdrop-blur-2xl rounded-3xl p-4 shadow-glow-rgb">
+                                {/* Top Window Chrome */}
+                                <div className="flex items-center justify-between px-3 pb-3 mb-3 border-b border-white/10">
+                                    <div className="flex items-center gap-2">
+                                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                                        <span className="w-2.5 h-2.5 rounded-full bg-cyber-mint/80" />
+                                    </div>
+                                    <span className="font-mono text-[11px] text-slate-400">
+                                        digitalcore.studio // live
+                                    </span>
+                                </div>
+
+                                <div className="relative rounded-2xl overflow-hidden border border-white/10">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+                                        alt="DigitalCore Futuristic Platform Interface"
+                                        className="w-full h-72 object-cover brightness-90 contrast-110"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />
+                                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                                        <div className="px-3 py-1.5 rounded-lg bg-obsidian/80 backdrop-blur-md border border-cyber-cyan/30 font-mono text-xs text-cyber-cyan">
+                                            ⚡ 99.9% Core Web Vitals
                                         </div>
-                                        <div>
-                                            <p className="font-bold text-gray-900">Project Success</p>
-                                            <p className="text-xs text-gray-500">Delivered on time</p>
+                                        <div className="px-3 py-1.5 rounded-lg bg-obsidian/80 backdrop-blur-md border border-cyber-mint/30 font-mono text-xs text-cyber-mint">
+                                            ● DEPLOYED
                                         </div>
                                     </div>
                                 </div>
+
+                                {/* Mini HUD Telemetry Grid */}
+                                <div className="grid grid-cols-3 gap-3 mt-4">
+                                    <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                                        <FaBolt className="text-cyber-cyan text-sm mb-1.5" />
+                                        <p className="font-mono text-xs font-bold text-white">Fast</p>
+                                        <p className="text-[11px] text-slate-400">Sub-second</p>
+                                    </div>
+                                    <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                                        <FaShieldAlt className="text-cyber-violet text-sm mb-1.5" />
+                                        <p className="font-mono text-xs font-bold text-white">Secure</p>
+                                        <p className="text-[11px] text-slate-400">Enterprise</p>
+                                    </div>
+                                    <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                                        <FaRocket className="text-cyber-magenta text-sm mb-1.5" />
+                                        <p className="font-mono text-xs font-bold text-white">Scalable</p>
+                                        <p className="text-[11px] text-slate-400">Cloud-ready</p>
+                                    </div>
+                                </div>
                             </div>
-                            <div className="absolute top-10 right-10 w-full h-full border-2 border-primary/20 rounded-2xl -z-10 transform translate-x-4 translate-y-4"></div>
-                        </div>
+
+                            {/* Floating Verification Pill */}
+                            <div className="absolute -bottom-5 -left-6 glass-panel rounded-2xl px-4 py-3 flex items-center gap-3 animate-float">
+                                <div className="w-10 h-10 rounded-xl bg-cyber-mint/15 border border-cyber-mint/30 flex items-center justify-center text-cyber-mint">
+                                    <FaCheckCircle />
+                                </div>
+                                <div>
+                                    <p className="text-sm font-heading font-bold text-white">
+                                        On-Time Delivery
+                                    </p>
+                                    <p className="font-mono text-[11px] text-slate-400">
+                                        100% Milestone Tracked
+                                    </p>
+                                </div>
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
+
+                <div className="absolute bottom-0 inset-x-0 rgb-divider" />
             </section>
 
-            {/* Services Overview */}
-            <section className="section-padding bg-white">
-                <div className="container-custom">
-                    <div className="text-center max-w-2xl mx-auto mb-16">
-                        <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our Expertise</span>
-                        <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">Professional Digital Core Services</h2>
-                        <p className="text-gray-600">We offer a full spectrum of Digital Core services to help your business thrive in the digital landscape.</p>
-                    </div>
+            {/* ================= TECHNOLOGIES MARQUEE ================= */}
+            <section className="py-16 relative overflow-hidden bg-obsidian-400/70 border-b border-white/5">
+                <div className="container-custom text-center mb-6">
+                    <span className="cyber-badge mb-3">TECH STACK // ARCHITECTURE</span>
+                    <h2 className="text-2xl md:text-3xl font-heading font-bold text-white">
+                        Engineered With Modern Technologies
+                    </h2>
+                </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {services.slice(0, 3).map(service => {
+                <Suspense
+                    fallback={
+                        <div className="h-40 flex items-center justify-center">
+                            <div className="animate-pulse bg-white/5 h-24 w-3/4 rounded-2xl" />
+                        </div>
+                    }
+                >
+                    <TechAutoSlider
+                        technologies={
+                            activeTechnologies.length > 0 ? activeTechnologies : staticTechnologies
+                        }
+                    />
+                </Suspense>
+            </section>
+
+            {/* ================= SERVICES BENTO GRID ================= */}
+            <section className="section-padding relative">
+                <div className="container-custom">
+                    <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                        <div className="max-w-2xl">
+                            <span className="cyber-badge mb-4">CAPABILITIES // SERVICES</span>
+                            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold">
+                                Precision-Crafted{' '}
+                                <span className="text-rgb-gradient">Digital Solutions</span>
+                            </h2>
+                            <p className="text-slate-400 mt-4 text-base md:text-lg">
+                                End-to-end engineering, design, and growth systems built for speed,
+                                resilience, and conversion.
+                            </p>
+                        </div>
+                        <Link to="/services">
+                            <Button variant="glass" icon={<FaArrowRight />} iconPosition="right">
+                                All Services
+                            </Button>
+                        </Link>
+                    </Reveal>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {services.slice(0, 6).map((service, idx) => {
                             const IconComponent = Icons[service.icon] || Icons.FaCode;
+                            const podStyle = accentPods[idx % accentPods.length];
+                            const isFeaturedBento = idx === 0;
+
                             return (
-                                <Card key={service.id} className="group hover:-translate-y-2 transition-transform duration-300 border-t-4 border-transparent hover:border-primary">
-                                    <div className="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                                        <IconComponent />
-                                    </div>
-                                    <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">{service.title}</h3>
-                                    <p className="text-gray-600 mb-6">{service.description.slice(0, 100)}...</p>
-                                    <Link to={`/services/${service.id}`} className="inline-flex items-center text-primary font-semibold hover:text-secondary group-hover:translate-x-1 transition-transform">
-                                        Learn More <FaArrowRight className="ml-2" />
-                                    </Link>
-                                </Card>
-                            )
+                                <Reveal
+                                    key={service.id}
+                                    delay={idx * 0.06}
+                                    className={isFeaturedBento ? 'lg:col-span-2' : ''}
+                                >
+                                    <Card
+                                        variant={isFeaturedBento ? 'rgb' : 'bento'}
+                                        className="h-full group"
+                                    >
+                                        <div className="flex flex-col h-full justify-between">
+                                            <div>
+                                                <div className="flex items-center justify-between mb-6">
+                                                    <div
+                                                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br border flex items-center justify-center text-2xl transition-transform duration-300 group-hover:scale-110 ${podStyle}`}
+                                                    >
+                                                        <IconComponent />
+                                                    </div>
+                                                    <span className="font-mono text-xs text-slate-500">
+                                                        0{idx + 1}
+                                                    </span>
+                                                </div>
+
+                                                <h3 className="text-xl md:text-2xl font-heading font-bold text-white mb-3 group-hover:text-cyber-cyan transition-colors">
+                                                    {service.title}
+                                                </h3>
+                                                <p className="text-slate-400 text-sm md:text-base leading-relaxed mb-6">
+                                                    {service.description}
+                                                </p>
+                                            </div>
+
+                                            <Link
+                                                to={`/services/${service.id}`}
+                                                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white transition-colors"
+                                            >
+                                                <span>Explore Capability</span>
+                                                <FaArrowRight className="transition-transform duration-200 group-hover:translate-x-1.5" />
+                                            </Link>
+                                        </div>
+                                    </Card>
+                                </Reveal>
+                            );
                         })}
                     </div>
                 </div>
             </section>
 
-            {/* Featured Projects */}
-            <section className="section-padding bg-gray-50">
+            {/* ================= FEATURED PROJECTS ================= */}
+            <section className="section-padding relative bg-obsidian-400/60 border-y border-white/10">
                 <div className="container-custom">
-                    <div className="flex flex-col md:flex-row justify-between items-end mb-12">
+                    <Reveal className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-14">
                         <div className="max-w-xl">
-                            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Recent Work</span>
-                            <h2 className="text-3xl md:text-4xl font-bold mt-2">Featured Projects</h2>
+                            <span className="cyber-badge mb-4">PORTFOLIO // CASE STUDIES</span>
+                            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold">
+                                Featured <span className="text-rgb-gradient">Deployments</span>
+                            </h2>
                         </div>
                         <Link to="/projects">
-                            <Button variant="outline" className="mt-4 md:mt-0">View All Projects</Button>
+                            <Button variant="outline" icon={<FaArrowRight />} iconPosition="right">
+                                View All Projects
+                            </Button>
                         </Link>
-                    </div>
+                    </Reveal>
 
                     {featuredProjects.length > 0 ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {featuredProjects.map(project => (
-                                <Card key={project.id} className="p-0 overflow-hidden group">
-                                    <div className="relative aspect-video overflow-hidden">
-                                        <img
-                                            src={project.image}
-                                            alt={project.title}
-                                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                                            <div className="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                                <span className="text-sm font-medium text-primary-light uppercase mb-1 block">{project.category}</span>
-                                                <h3 className="text-xl font-bold">{project.title}</h3>
-                                            </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                            {featuredProjects.map((project, idx) => (
+                                <Reveal key={project.id} delay={idx * 0.08}>
+                                    <Card padding={false} className="group h-full flex flex-col">
+                                        <div className="relative aspect-video overflow-hidden border-b border-white/10">
+                                            <img
+                                                src={project.image}
+                                                alt={project.title}
+                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent opacity-80" />
+                                            <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-cyber-cyan/40 font-mono text-[11px] uppercase tracking-wider text-cyber-cyan">
+                                                {project.category}
+                                            </span>
                                         </div>
-                                    </div>
-                                    <div className="p-6">
-                                        <p className="text-gray-600 mb-4 line-clamp-2">{project.description}</p>
-                                        <Link to={`/projects/${project.id}`} className="text-primary font-semibold hover:text-secondary inline-flex items-center">
-                                            View Case Study <FaArrowRight className="ml-2 text-sm" />
-                                        </Link>
-                                    </div>
-                                </Card>
+                                        <div className="p-6 flex-1 flex flex-col justify-between">
+                                            <div>
+                                                <h3 className="text-xl font-heading font-bold text-white mb-2 group-hover:text-cyber-cyan transition-colors">
+                                                    {project.title}
+                                                </h3>
+                                                <p className="text-slate-400 text-sm leading-relaxed mb-5 line-clamp-2">
+                                                    {project.description}
+                                                </p>
+                                            </div>
+                                            <Link
+                                                to={`/projects/${project.id}`}
+                                                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white transition-colors"
+                                            >
+                                                <span>View Case Study</span>
+                                                <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+                                            </Link>
+                                        </div>
+                                    </Card>
+                                </Reveal>
                             ))}
                         </div>
                     ) : (
                         <EmptyState
                             title="No Projects Yet"
-                            description="We are currently compiling our latest work. Check back soon!"
+                            description="We are currently compiling our latest deployments. Check back soon!"
                             icon={FaProjectDiagram}
                         />
                     )}
                 </div>
             </section>
 
-            {/* Technologies Section */}
-            <section className="py-16 bg-white overflow-hidden">
-                <div className="container-custom text-center mb-10">
-                    <span className="text-primary font-semibold text-sm uppercase tracking-wider block mb-2">Our Tech Stack</span>
-                    <h2 className="text-3xl font-bold mb-4">Technologies We Use</h2>
-                    <p className="text-gray-500 font-medium">Empowering businesses with modern and scalable web solutions</p>
-                </div>
-
-                <Suspense fallback={<div className="h-32 flex items-center justify-center bg-gray-50"><div className="animate-pulse bg-gray-200 h-16 w-3/4 rounded"></div></div>}>
-                    <TechAutoSlider technologies={staticTechnologies} />
-                </Suspense>
-            </section>
-
-            {/* Testimonials */}
-            <section className="section-padding bg-primary/5">
+            {/* ================= TESTIMONIALS ================= */}
+            <section className="section-padding relative">
                 <div className="container-custom">
-                    <div className="text-center max-w-2xl mx-auto mb-16">
-                        <span className="text-primary font-semibold text-sm uppercase tracking-wider">Testimonials</span>
-                        <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">What Our Clients Say</h2>
-                    </div>
+                    <Reveal className="text-center max-w-2xl mx-auto mb-14">
+                        <span className="cyber-badge mb-4">TESTIMONIALS // CLIENT FEEDBACK</span>
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold">
+                            Trusted By <span className="text-rgb-gradient">Forward-Thinking</span>{' '}
+                            Teams
+                        </h2>
+                    </Reveal>
 
                     {activeTestimonials.length > 0 ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {activeTestimonials.map(testimonial => (
-                                <Card key={testimonial.id} className="relative pt-12">
-                                    <div className="absolute -top-6 left-8 w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center text-xl shadow-lg">
-                                        <FaQuoteLeft />
-                                    </div>
-                                    <p className="text-gray-600 italic mb-6">"{testimonial.content}"</p>
-                                    <div className="flex items-center gap-4 border-t pt-4 border-gray-100">
-                                        <img
-                                            src={testimonial.avatar || 'https://via.placeholder.com/100?text=User'}
-                                            alt={testimonial.name}
-                                            className="w-12 h-12 rounded-full object-cover"
-                                        />
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                            {activeTestimonials.map((testimonial, idx) => (
+                                <Reveal key={testimonial.id} delay={idx * 0.08}>
+                                    <Card className="h-full flex flex-col justify-between">
                                         <div>
-                                            <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
-                                            <p className="text-xs text-gray-500">{testimonial.position}, {testimonial.company}</p>
+                                            <div className="flex items-center justify-between mb-5">
+                                                <div className="w-11 h-11 rounded-xl bg-cyber-violet/15 border border-cyber-violet/30 flex items-center justify-center text-cyber-violet">
+                                                    <FaQuoteLeft />
+                                                </div>
+                                                <div className="flex items-center gap-1 text-cyber-amber text-xs">
+                                                    {[...Array(5)].map((_, i) => (
+                                                        <FaStar key={i} />
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <p className="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                                                "{testimonial.content}"
+                                            </p>
                                         </div>
-                                    </div>
-                                </Card>
+                                        <div className="flex items-center gap-3.5 pt-4 border-t border-white/10">
+                                            <img
+                                                src={
+                                                    testimonial.avatar ||
+                                                    'https://via.placeholder.com/100?text=DC'
+                                                }
+                                                alt={testimonial.name}
+                                                className="w-11 h-11 rounded-full object-cover border border-cyber-cyan/40"
+                                            />
+                                            <div>
+                                                <h4 className="font-heading font-bold text-white text-sm">
+                                                    {testimonial.name}
+                                                </h4>
+                                                <p className="font-mono text-xs text-slate-400">
+                                                    {testimonial.position}, {testimonial.company}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </Card>
+                                </Reveal>
                             ))}
                         </div>
                     ) : (
                         <EmptyState
                             title="No Testimonials Yet"
-                            description="Be the first to share your experience with us!"
+                            description="Be the first to share your experience with DigitalCore!"
                             icon={FaStar}
                         />
                     )}
                 </div>
             </section>
 
-
-
-            {/* CTA Section */}
-            {/* CTA Section – Strong & Compact */}
-            <section className="relative py-10 md:py-12 bg-gradient-to-r from-primary via-secondary to-primary text-white">
+            {/* ================= RGB CTA BANNER ================= */}
+            <section className="py-12 md:py-16">
                 <div className="container-custom">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <Reveal>
+                        <div className="relative rgb-border rounded-3xl bg-obsidian-300/90 backdrop-blur-2xl p-8 md:p-12 overflow-hidden shadow-glow-rgb">
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-cyber-cyan/20 blur-[100px]"
+                            />
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-cyber-magenta/20 blur-[100px]"
+                            />
 
-                        {/* Text */}
-                        <div className="md:col-span-2">
-                            <h2 className="text-2xl md:text-3xl font-bold leading-tight">
-                                Have a project in mind?
-                            </h2>
-                            <p className="text-white/90 mt-2 text-sm md:text-base max-w-xl">
-                                Websites, web apps, startups, or redesigns — we help businesses turn ideas into scalable digital products.
-                            </p>
+                            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                                <div className="lg:col-span-2 space-y-3">
+                                    <span className="cyber-badge">LAUNCH READY</span>
+                                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">
+                                        Have an ambitious project in mind?
+                                    </h2>
+                                    <p className="text-slate-300 text-sm md:text-base max-w-xl">
+                                        Websites, SaaS platforms, startups, or complete redesigns —
+                                        let's architect your next scalable digital product.
+                                    </p>
+                                </div>
+
+                                <div className="flex lg:justify-end">
+                                    <Link to="/contact">
+                                        <Button
+                                            variant="primary"
+                                            size="lg"
+                                            icon={<FaArrowRight />}
+                                            iconPosition="right"
+                                        >
+                                            Get Free Consultation
+                                        </Button>
+                                    </Link>
+                                </div>
+                            </div>
                         </div>
-
-                        {/* Action */}
-                        <div className="flex md:justify-end">
-                            <Link to="/contact">
-                                <Button
-                                    variant="primary"
-                                    size="lg"
-                                    className="
-                                        bg-white  px-8 shadow-xl
-                                        transition-all duration-300
-                                        hover:-translate-y-1 hover:shadow-2xl
-                                        group
-                                        "
-                                >
-                                    <span className="flex items-center gap-2">
-                                        Get Free Consultation
-                                        <span className="transition-transform duration-300 group-hover:translate-x-1">
-                                            →
-                                        </span>
-                                    </span>
-                                </Button>
-
-                            </Link>
-                        </div>
-
-                    </div>
+                    </Reveal>
                 </div>
             </section>
 
-            {/* FAQ Section - Enhanced */}
-            {/* FAQ Section – Authoritative */}
-            <section className="py-20 bg-white">
+            {/* ================= FAQ SECTION ================= */}
+            <section className="section-padding">
                 <div className="container-custom">
-
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
-                        {/* Left Side – Authority */}
-                        <div>
-                            <h2 className="text-3xl font-bold mb-4">
-                                Questions clients ask us before hiring
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+                            <span className="cyber-badge">FAQ // TRANSPARENCY</span>
+                            <h2 className="text-3xl md:text-4xl font-heading font-bold text-white">
+                                Questions clients ask before launching
                             </h2>
-                            <p className="text-gray-600 text-sm leading-relaxed">
-                                We believe in transparency. These are the most common questions businesses ask before starting a project with us.
+                            <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+                                Clear timelines, transparent pricing, and long-term engineering
+                                support. Here are the essentials.
                             </p>
-
-                            <div className="mt-6 text-sm text-gray-500">
-                                📌 Still unsure?
-                                <Link to="/contact" className="text-primary font-semibold ml-1 hover:underline">
-                                    Talk to us directly
+                            <div className="pt-2">
+                                <Link
+                                    to="/contact"
+                                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white transition-colors"
+                                >
+                                    <span>Talk to us directly</span>
+                                    <FaArrowRight />
                                 </Link>
                             </div>
                         </div>
 
-                        {/* Right Side – FAQs */}
-                        <div className="lg:col-span-2 bg-gray-50 rounded-xl p-6 md:p-8 border">
-                            <FAQ faqs={faqs} />
+                        <div className="lg:col-span-8">
+                            <FAQ faqs={faqs} title="" />
                         </div>
-
                     </div>
-
                 </div>
             </section>
-
         </div>
     );
 };

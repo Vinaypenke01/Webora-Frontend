@@ -1,30 +1,23 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaBars, FaTimes, FaArrowRight } from 'react-icons/fa';
 import logo from '../assets/logo.png';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    // Handle scroll effect with debounce for better performance
     useEffect(() => {
-        let timeoutId;
         const handleScroll = () => {
-            clearTimeout(timeoutId);
-            timeoutId = setTimeout(() => {
-                setScrolled(window.scrollY > 50);
-            }, 10);
+            setScrolled(window.scrollY > 24);
         };
 
+        handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-            clearTimeout(timeoutId);
-        };
+        return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Close mobile menu on window resize
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth >= 1024 && isOpen) {
@@ -36,13 +29,8 @@ const Navbar = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, [isOpen]);
 
-    // Prevent body scroll when mobile menu is open
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
+        document.body.style.overflow = isOpen ? 'hidden' : 'unset';
         return () => {
             document.body.style.overflow = 'unset';
         };
@@ -58,171 +46,150 @@ const Navbar = () => {
         { name: 'Contact', path: '/contact' },
     ];
 
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
-    };
-
-    const closeMenu = () => {
-        setIsOpen(false);
-    };
+    const closeMenu = () => setIsOpen(false);
 
     return (
         <>
-            <nav
-                className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrolled
-                    ? 'bg-white shadow-md py-2'
-                    : 'bg-transparent py-4'
-                    }`}
+            <header
+                className={`fixed w-full top-0 z-50 transition-all duration-300 ${
+                    scrolled ? 'pt-3 px-3 sm:px-6' : 'pt-4 px-3 sm:px-6'
+                }`}
             >
-                <div className="container-custom">
-                    <div className="flex items-center justify-between">
+                <nav
+                    className={`container-custom rounded-2xl transition-all duration-300 ${
+                        scrolled
+                            ? 'bg-obsidian-300/80 backdrop-blur-2xl border border-white/15 shadow-glow-rgb py-2.5 px-4 sm:px-6'
+                            : 'bg-obsidian-300/45 backdrop-blur-xl border border-white/10 py-3 px-4 sm:px-6'
+                    }`}
+                >
+                    <div className="flex items-center justify-between gap-4">
                         {/* Logo */}
                         <Link
                             to="/"
-                            className="flex items-center h-14 w-36 sm:h-16 sm:w-40 relative z-50 transition-transform hover:scale-105 duration-200"
+                            className="flex items-center gap-3 h-11 sm:h-12 relative z-50 group"
                             onClick={closeMenu}
                         >
                             <img
                                 src={logo}
                                 alt="DigitalCore"
-                                className="max-h-full max-w-full object-contain"
+                                className="max-h-full w-auto object-contain brightness-110 transition-transform duration-300 group-hover:scale-105"
                             />
                         </Link>
 
                         {/* Desktop Navigation */}
-                        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+                        <div className="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-xl p-1">
                             {navLinks.map((link) => (
                                 <NavLink
                                     key={link.path}
                                     to={link.path}
+                                    end={link.path === '/'}
                                     className={({ isActive }) =>
-                                        `relative px-3 xl:px-4 py-2 font-medium transition-all duration-200 rounded-lg group ${isActive
-                                            ? 'text-primary'
-                                            : scrolled
-                                                ? 'text-gray-700 hover:text-primary hover:bg-gray-50'
-                                                : 'text-white hover:text-gray-200 hover:bg-white/10'
+                                        `relative px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
+                                            isActive
+                                                ? 'text-white'
+                                                : 'text-slate-300 hover:text-white'
                                         }`
                                     }
                                 >
                                     {({ isActive }) => (
                                         <>
-                                            {link.name}
-                                            <span
-                                                className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-primary transition-all duration-200 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                                                    }`}
-                                            />
+                                            {isActive && (
+                                                <motion.span
+                                                    layoutId="navActivePill"
+                                                    transition={{
+                                                        type: 'spring',
+                                                        stiffness: 380,
+                                                        damping: 32,
+                                                    }}
+                                                    className="absolute inset-0 rounded-lg bg-gradient-to-r from-cyber-cyan/20 via-cyber-indigo/25 to-cyber-violet/20 border border-cyber-cyan/40 shadow-glow-cyan"
+                                                />
+                                            )}
+                                            <span className="relative z-10">{link.name}</span>
                                         </>
                                     )}
                                 </NavLink>
                             ))}
+                        </div>
+
+                        {/* Desktop CTA */}
+                        <div className="hidden lg:flex items-center gap-3">
                             <Link
                                 to="/contact"
-                                className="btn btn-primary ml-2 xl:ml-4 shadow-lg hover:shadow-xl transition-shadow duration-200"
+                                className="btn btn-rgb py-2.5 px-5 text-sm rounded-xl group"
                             >
-                                Get Started
+                                <span>Start Project</span>
+                                <FaArrowRight className="text-xs text-cyber-cyan transition-transform duration-200 group-hover:translate-x-1" />
                             </Link>
                         </div>
 
-                        {/* Mobile Menu Button */}
+                        {/* Mobile Menu Toggle */}
                         <button
-                            onClick={toggleMenu}
-                            className={`lg:hidden relative z-50 p-2 rounded-lg transition-all duration-200 ${scrolled
-                                ? 'text-gray-900 hover:bg-gray-100'
-                                : 'text-white hover:bg-white/10'
-                                }`}
-                            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                            onClick={() => setIsOpen(!isOpen)}
+                            className="lg:hidden relative z-50 w-11 h-11 rounded-xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-white hover:border-cyber-cyan/50 hover:text-cyber-cyan transition-all"
+                            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                             aria-expanded={isOpen}
                         >
-                            <div className="w-6 h-6 flex items-center justify-center">
-                                {isOpen ? (
-                                    <FaTimes className="text-2xl" />
-                                ) : (
-                                    <FaBars className="text-2xl" />
-                                )}
-                            </div>
+                            {isOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
                         </button>
                     </div>
-                </div>
-            </nav>
+                </nav>
+            </header>
 
-            {/* Mobile Navigation Overlay */}
-            {isOpen && (
-                <div
-                    className="lg:hidden fixed inset-0 bg-black/50 z-40 backdrop-blur-sm"
-                    onClick={closeMenu}
-                    aria-hidden="true"
-                />
-            )}
-
-            {/* Mobile Navigation Menu */}
-            <div
-                className={`lg:hidden fixed right-0 top-0 h-full w-full sm:w-80 bg-white z-40 shadow-2xl transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'
-                    }`}
-            >
-                <div className="flex flex-col h-full pt-24 px-6 pb-6 overflow-y-auto">
-                    {/* Mobile Navigation Links */}
-                    <nav className="flex flex-col space-y-1">
-                        {navLinks.map((link, index) => (
-                            <NavLink
-                                key={link.path}
-                                to={link.path}
-                                onClick={closeMenu}
-                                className={({ isActive }) =>
-                                    `text-lg font-medium py-3 px-4 rounded-lg transition-all duration-200 ${isActive
-                                        ? 'text-primary bg-primary/10'
-                                        : 'text-gray-700 hover:text-primary hover:bg-gray-50'
-                                    }`
-                                }
-                                style={{
-                                    animation: isOpen ? `slideIn 0.3s ease-out ${index * 0.05}s both` : 'none'
-                                }}
-                            >
-                                {link.name}
-                            </NavLink>
-                        ))}
-                    </nav>
-
-                    {/* Mobile CTA Button */}
-                    <div className="mt-6 pt-6 border-t border-gray-200">
-                        <Link
-                            to="/contact"
-                            onClick={closeMenu}
-                            className="btn btn-primary w-full text-center shadow-lg"
-                            style={{
-                                animation: isOpen ? 'slideIn 0.3s ease-out 0.35s both' : 'none'
-                            }}
-                        >
-                            Get Started
-                        </Link>
-                    </div>
-
-                    {/* Optional: Additional Info in Mobile Menu */}
-                    <div
-                        className="mt-auto pt-6"
-                        style={{
-                            animation: isOpen ? 'slideIn 0.3s ease-out 0.4s both' : 'none'
-                        }}
+            {/* Mobile Full-Screen Glass Drawer */}
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="fixed inset-0 z-40 lg:hidden bg-obsidian/95 backdrop-blur-2xl flex flex-col justify-between pt-28 pb-10 px-6 overflow-y-auto"
                     >
-                        <p className="text-sm text-gray-500 text-center">
-                            Ready to transform your digital presence?
-                        </p>
-                    </div>
-                </div>
-            </div>
+                        <div className="space-y-2">
+                            {navLinks.map((link, index) => (
+                                <motion.div
+                                    key={link.path}
+                                    initial={{ opacity: 0, x: -16 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: index * 0.04 }}
+                                >
+                                    <NavLink
+                                        to={link.path}
+                                        end={link.path === '/'}
+                                        onClick={closeMenu}
+                                        className={({ isActive }) =>
+                                            `flex items-center justify-between px-5 py-3.5 rounded-xl font-heading text-lg font-semibold transition-all ${
+                                                isActive
+                                                    ? 'bg-gradient-to-r from-cyber-cyan/20 to-cyber-violet/20 text-white border border-cyber-cyan/40 shadow-glow-cyan'
+                                                    : 'text-slate-300 hover:bg-white/[0.05] hover:text-white border border-transparent'
+                                            }`
+                                        }
+                                    >
+                                        <span>{link.name}</span>
+                                        <span className="font-mono text-xs text-cyber-cyan/70">
+                                            0{index + 1}
+                                        </span>
+                                    </NavLink>
+                                </motion.div>
+                            ))}
+                        </div>
 
-            {/* Keyframe animation for mobile menu items */}
-            <style>{`
-                @keyframes slideIn {
-                    from {
-                        opacity: 0;
-                        transform: translateX(20px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateX(0);
-                    }
-                }
-            `}</style>
+                        <div className="pt-8 border-t border-white/10 space-y-4">
+                            <Link
+                                to="/contact"
+                                onClick={closeMenu}
+                                className="btn btn-primary w-full justify-center py-3.5"
+                            >
+                                <span>Start a Project</span>
+                                <FaArrowRight className="text-sm" />
+                            </Link>
+                            <p className="text-center font-mono text-xs text-slate-500">
+                                DIGITALCORE // NEXT-GEN AGENCY
+                            </p>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </>
     );
 };

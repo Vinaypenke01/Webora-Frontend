@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { FaArrowRight } from 'react-icons/fa';
+import { FaArrowRight, FaProjectDiagram, FaSearch } from 'react-icons/fa';
 import PageHeader from '../../components/ui/PageHeader';
 import Card from '../../components/ui/Card';
 import Pagination from '../../components/ui/Pagination';
 import EmptyState from '../../components/ui/EmptyState';
-import { FaProjectDiagram } from 'react-icons/fa';
+import Loader from '../../components/ui/Loader';
+import Reveal from '../../components/ui/Reveal';
 
 const Projects = () => {
     const { projects, loading } = useApp();
@@ -17,16 +18,18 @@ const Projects = () => {
 
     const categories = ['all', 'website', 'app', 'dashboard'];
 
-    // Filter projects
-    const filteredProjects = (projects || []).filter(project => {
-        const matchesCategory = selectedCategory === 'all' ||
-            project.category?.toLowerCase() === selectedCategory.toLowerCase();
-        const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            project.description.toLowerCase().includes(searchTerm.toLowerCase());
-        return matchesCategory && matchesSearch;
-    })
-        .sort((a, b) => b.id - a.id); // 🔥 Latest projects first
-    // Pagination
+    const filteredProjects = (projects || [])
+        .filter((project) => {
+            const matchesCategory =
+                selectedCategory === 'all' ||
+                project.category?.toLowerCase() === selectedCategory.toLowerCase();
+            const matchesSearch =
+                project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                project.description.toLowerCase().includes(searchTerm.toLowerCase());
+            return matchesCategory && matchesSearch;
+        })
+        .sort((a, b) => b.id - a.id);
+
     const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
     const indexOfLastProject = currentPage * projectsPerPage;
     const indexOfFirstProject = indexOfLastProject - projectsPerPage;
@@ -43,49 +46,54 @@ const Projects = () => {
     };
 
     if (loading) {
-        return <div className="min-h-screen flex items-center justify-center">Loading Projects...</div>;
+        return (
+            <div className="min-h-screen bg-obsidian flex items-center justify-center">
+                <Loader text="Loading Portfolio..." />
+            </div>
+        );
     }
 
     return (
-        <div>
+        <div className="bg-obsidian text-slate-100">
             <PageHeader
+                badge="PORTFOLIO // CASE STUDIES"
                 title="Our Portfolio"
-                subtitle="Explore our recent projects and success stories"
+                subtitle="Explore our recent digital launches, web applications, and custom engineering work"
                 breadcrumbs={[
                     { name: 'Home', path: '/' },
                     { name: 'Projects' },
                 ]}
             />
 
-            <section className="section-padding bg-white">
+            <section className="section-padding">
                 <div className="container-custom">
-                    {/* Filters */}
-                    <div className="mb-8 space-y-4">
-                        {/* Category Filters */}
-                        <div className="flex flex-wrap gap-4 justify-center">
-                            {categories.map(category => (
+                    {/* Filter & Search Bar */}
+                    <div className="mb-12 flex flex-col lg:flex-row items-center justify-between gap-6 p-4 rounded-2xl glass-panel">
+                        <div className="flex flex-wrap gap-2 justify-center">
+                            {categories.map((category) => (
                                 <button
                                     key={category}
                                     onClick={() => handleCategoryChange(category)}
-                                    className={`px-6 py-3 rounded-lg font-semibold transition-all ${selectedCategory === category
-                                        ? 'bg-gradient-to-r from-primary to-secondary text-white'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                        }`}
+                                    className={`px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all ${
+                                        selectedCategory === category
+                                            ? 'bg-gradient-to-r from-cyber-cyan to-cyber-indigo text-obsidian font-bold shadow-glow-cyan'
+                                            : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:text-white hover:border-cyber-cyan/40'
+                                    }`}
                                 >
-                                    {category.charAt(0).toUpperCase() + category.slice(1)}
+                                    {category}
                                     {category !== 'all' && 's'}
                                 </button>
                             ))}
                         </div>
 
-                        {/* Search */}
-                        <div className="max-w-md mx-auto">
+                        <div className="relative w-full lg:w-80">
+                            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
                             <input
                                 type="text"
                                 placeholder="Search projects..."
                                 value={searchTerm}
                                 onChange={handleSearchChange}
-                                className="input-field"
+                                className="input-field pl-11 py-2.5 text-sm"
                             />
                         </div>
                     </div>
@@ -93,46 +101,60 @@ const Projects = () => {
                     {/* Projects Grid */}
                     {currentProjects.length > 0 ? (
                         <>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                                {currentProjects.map(project => (
-                                    <Card key={project.id} className="overflow-hidden p-0">
-                                        <div className="aspect-video overflow-hidden">
-                                            <img
-                                                src={project.image || 'https://via.placeholder.com/600x400?text=Project+Image'}
-                                                alt={project.title}
-                                                className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                                            />
-                                        </div>
-                                        <div className="p-6">
-                                            <span className="text-sm text-primary font-semibold uppercase">
-                                                {project.category}
-                                            </span>
-                                            <h3 className="text-xl font-bold mt-2 mb-3">{project.title}</h3>
-                                            <p className="text-gray-600 mb-4">
-                                                {project.description.slice(0, 100)}...
-                                            </p>
-                                            <div className="flex flex-wrap gap-2 mb-4">
-                                                {project.techStack.slice(0, 3).map((tech, index) => (
-                                                    <span
-                                                        key={index}
-                                                        className="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700"
-                                                    >
-                                                        {tech}
-                                                    </span>
-                                                ))}
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-12">
+                                {currentProjects.map((project, idx) => (
+                                    <Reveal key={project.id} delay={idx * 0.05}>
+                                        <Card padding={false} className="group h-full flex flex-col">
+                                            <div className="relative aspect-video overflow-hidden border-b border-white/10">
+                                                <img
+                                                    src={
+                                                        project.image ||
+                                                        'https://via.placeholder.com/600x400?text=Project'
+                                                    }
+                                                    alt={project.title}
+                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                />
+                                                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-70" />
+                                                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-cyber-cyan/40 font-mono text-[11px] uppercase text-cyber-cyan">
+                                                    {project.category}
+                                                </span>
                                             </div>
-                                            <Link
-                                                to={`/projects/${project.id}`}
-                                                className="text-primary hover:text-secondary font-semibold inline-flex items-center gap-2"
-                                            >
-                                                View Details <FaArrowRight className="text-sm" />
-                                            </Link>
-                                        </div>
-                                    </Card>
+
+                                            <div className="p-6 flex-1 flex flex-col justify-between">
+                                                <div>
+                                                    <h3 className="text-xl font-heading font-bold text-white mb-2.5 group-hover:text-cyber-cyan transition-colors">
+                                                        {project.title}
+                                                    </h3>
+                                                    <p className="text-slate-400 text-sm mb-5 line-clamp-2">
+                                                        {project.description}
+                                                    </p>
+                                                    <div className="flex flex-wrap gap-2 mb-5">
+                                                        {(project.techStack || [])
+                                                            .slice(0, 3)
+                                                            .map((tech, index) => (
+                                                                <span
+                                                                    key={index}
+                                                                    className="px-2.5 py-1 bg-white/[0.05] border border-white/10 rounded-lg font-mono text-[11px] text-slate-300"
+                                                                >
+                                                                    {tech}
+                                                                </span>
+                                                            ))}
+                                                    </div>
+                                                </div>
+
+                                                <Link
+                                                    to={`/projects/${project.id}`}
+                                                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white transition-colors"
+                                                >
+                                                    <span>View Details</span>
+                                                    <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+                                                </Link>
+                                            </div>
+                                        </Card>
+                                    </Reveal>
                                 ))}
                             </div>
 
-                            {/* Pagination */}
                             {totalPages > 1 && (
                                 <Pagination
                                     currentPage={currentPage}
@@ -142,12 +164,18 @@ const Projects = () => {
                             )}
                         </>
                     ) : (
-
                         <EmptyState
                             title="No Projects Found"
-                            description={searchTerm ? `No projects match your search "${searchTerm}".` : "No projects found in this category."}
+                            description={
+                                searchTerm
+                                    ? `No projects match your search "${searchTerm}".`
+                                    : 'No projects found in this category.'
+                            }
                             actionLabel="Clear Filters"
-                            onAction={() => { setSearchTerm(''); setSelectedCategory('all'); }}
+                            onAction={() => {
+                                setSearchTerm('');
+                                setSelectedCategory('all');
+                            }}
                             icon={FaProjectDiagram}
                         />
                     )}

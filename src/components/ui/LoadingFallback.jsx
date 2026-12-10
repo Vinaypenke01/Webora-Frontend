@@ -1,13 +1,9 @@
-
-import { FaSpinner } from 'react-icons/fa';
+import Loader from './Loader';
 
 const LoadingFallback = () => {
     return (
-        <div className="flex items-center justify-center min-h-[60vh] w-full">
-            <div className="flex flex-col items-center gap-4">
-                <FaSpinner className="text-4xl text-primary animate-spin" />
-                <p className="text-gray-500 font-medium">Loading...</p>
-            </div>
+        <div className="min-h-[60vh] flex items-center justify-center bg-obsidian">
+            <Loader size="md" text="Initializing Interface..." />
         </div>
     );
 };

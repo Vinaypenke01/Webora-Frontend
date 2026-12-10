@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub, FaArrowRight } from 'react-icons/fa';
 import PageHeader from '../../components/ui/PageHeader';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
@@ -9,30 +9,39 @@ const ProjectDetail = () => {
     const { id } = useParams();
     const { projects } = useApp();
 
-    const project = projects.find(p => p.id === parseInt(id));
+    const project = projects.find((p) => p.id === parseInt(id));
 
     if (!project) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
-                <div className="text-center">
-                    <h2>Project Not Found</h2>
-                    <Link to="/projects" className="text-primary hover:underline">
-                        Back to Projects
+            <div className="min-h-screen bg-obsidian flex items-center justify-center px-4">
+                <Card className="text-center max-w-md">
+                    <h2 className="text-2xl font-heading font-bold text-white mb-3">
+                        Project Not Found
+                    </h2>
+                    <Link to="/projects">
+                        <Button variant="primary">Back to Projects</Button>
                     </Link>
-                </div>
+                </Card>
             </div>
         );
     }
 
     const relatedProjects = projects
-        .filter(p => p.category === project.category && p.id !== project.id)
+        .filter((p) => p.category === project.category && p.id !== project.id)
         .slice(0, 3);
 
+    const techList = Array.isArray(project.techStack)
+        ? project.techStack
+        : typeof project.techStack === 'string'
+        ? project.techStack.split(',')
+        : [];
+
     return (
-        <div>
+        <div className="bg-obsidian text-slate-100">
             <PageHeader
+                badge={project.category?.toUpperCase()}
                 title={project.title}
-                subtitle={project.category.charAt(0).toUpperCase() + project.category.slice(1)}
+                subtitle={`Case Study // ${project.category}`}
                 breadcrumbs={[
                     { name: 'Home', path: '/' },
                     { name: 'Projects', path: '/projects' },
@@ -40,37 +49,42 @@ const ProjectDetail = () => {
                 ]}
             />
 
-            <section className="section-padding bg-white">
+            <section className="section-padding">
                 <div className="container-custom">
                     <div className="max-w-5xl mx-auto">
-                        {/* Project Image */}
-                        <div className="rounded-2xl overflow-hidden shadow-2xl mb-12">
+                        {/* Hero Showcase Image */}
+                        <div className="rgb-border rounded-3xl overflow-hidden bg-obsidian-300 p-2 mb-12 shadow-glow-rgb">
                             <img
                                 src={project.image}
                                 alt={project.title}
-                                className="w-full h-auto"
+                                className="w-full h-auto rounded-2xl object-cover"
                             />
                         </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                             {/* Main Content */}
-                            <div className="lg:col-span-2">
-                                <h2 className="text-3xl font-bold mb-6">Project Overview</h2>
-                                <p className="text-lg text-gray-700 leading-relaxed mb-8">
-                                    {project.description}
-                                </p>
+                            <div className="lg:col-span-2 space-y-8">
+                                <div>
+                                    <h2 className="text-3xl font-heading font-bold text-white mb-4">
+                                        Project Overview
+                                    </h2>
+                                    <p className="text-slate-300 text-base md:text-lg leading-relaxed">
+                                        {project.description}
+                                    </p>
+                                </div>
 
                                 {project.challenge && (
-                                    <>
-                                        <h3 className="text-2xl font-bold mb-4">The Challenge</h3>
-                                        <p className="text-lg text-gray-700 leading-relaxed mb-8">
+                                    <div className="p-6 rounded-2xl glass-panel">
+                                        <h3 className="text-2xl font-heading font-bold text-white mb-3">
+                                            The Challenge
+                                        </h3>
+                                        <p className="text-slate-300 text-base leading-relaxed">
                                             {project.challenge}
                                         </p>
-                                    </>
+                                    </div>
                                 )}
 
-                                {/* Links */}
-                                <div className="flex flex-wrap gap-4">
+                                <div className="flex flex-wrap gap-4 pt-2">
                                     {project.liveLink && (
                                         <a
                                             href={project.liveLink}
@@ -88,7 +102,7 @@ const ProjectDetail = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            <Button variant="outline" icon={<FaGithub />}>
+                                            <Button variant="glass" icon={<FaGithub />}>
                                                 View Code
                                             </Button>
                                         </a>
@@ -97,26 +111,30 @@ const ProjectDetail = () => {
                             </div>
 
                             {/* Sidebar */}
-                            <div className="lg:col-span-1">
-                                <Card>
-                                    <h4 className="font-bold text-lg mb-4">Project Details</h4>
-
-                                    <div className="space-y-4">
+                            <div className="lg:col-span-1 space-y-6">
+                                <Card hover={false}>
+                                    <h4 className="font-mono text-xs uppercase tracking-widest text-cyber-cyan mb-5">
+                                        Specifications
+                                    </h4>
+                                    <div className="space-y-5">
                                         <div>
-                                            <p className="text-sm text-gray-600 mb-1">Category</p>
-                                            <p className="font-semibold capitalize">{project.category}</p>
+                                            <p className="text-xs font-mono text-slate-500 mb-1">
+                                                CATEGORY
+                                            </p>
+                                            <p className="font-semibold capitalize text-white">
+                                                {project.category}
+                                            </p>
                                         </div>
 
                                         <div>
-                                            <p className="text-sm text-gray-600 mb-2">Technologies</p>
+                                            <p className="text-xs font-mono text-slate-500 mb-2.5">
+                                                TECH STACK
+                                            </p>
                                             <div className="flex flex-wrap gap-2">
-                                                {(Array.isArray(project.techStack)
-                                                    ? project.techStack
-                                                    : (typeof project.techStack === 'string' ? project.techStack.split(',') : [])
-                                                ).map((tech, index) => (
+                                                {techList.map((tech, index) => (
                                                     <span
                                                         key={index}
-                                                        className="px-3 py-1 bg-gradient-to-r from-primary/10 to-secondary/10 text-primary rounded-full text-sm font-medium"
+                                                        className="px-3 py-1 bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan rounded-lg font-mono text-xs"
                                                     >
                                                         {tech.trim()}
                                                     </span>
@@ -126,13 +144,14 @@ const ProjectDetail = () => {
                                     </div>
                                 </Card>
 
-                                {/* CTA */}
-                                <Card className="mt-6 bg-gradient-to-br from-primary/5 to-secondary/5">
-                                    <h4 className="font-bold text-lg mb-3">Start Your Project</h4>
-                                    <p className="text-gray-600 mb-4">
-                                        Want something similar? Let's build it together!
+                                <Card variant="rgb" hover={false}>
+                                    <h4 className="font-heading font-bold text-lg text-white mb-2">
+                                        Build Something Similar?
+                                    </h4>
+                                    <p className="text-slate-400 text-sm mb-5">
+                                        Let's design and deploy a tailored solution for your team.
                                     </p>
-                                    <Link to="/contact">
+                                    <Link to="/contact" className="block">
                                         <Button variant="primary" className="w-full">
                                             Get a Quote
                                         </Button>
@@ -146,29 +165,34 @@ const ProjectDetail = () => {
 
             {/* Related Projects */}
             {relatedProjects.length > 0 && (
-                <section className="section-padding bg-gray-50">
+                <section className="section-padding bg-obsidian-400/60 border-t border-white/10">
                     <div className="container-custom">
-                        <h2 className="text-center mb-12">More {project.category.charAt(0).toUpperCase() + project.category.slice(1)} Projects</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            {relatedProjects.map(relatedProject => (
-                                <Card key={relatedProject.id} className="overflow-hidden p-0">
-                                    <div className="aspect-video overflow-hidden">
+                        <h2 className="text-3xl font-heading font-bold text-center text-white mb-12">
+                            More {project.category} Deployments
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+                            {relatedProjects.map((relatedProject) => (
+                                <Card key={relatedProject.id} padding={false} className="group">
+                                    <div className="aspect-video overflow-hidden border-b border-white/10">
                                         <img
                                             src={relatedProject.image}
                                             alt={relatedProject.title}
-                                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                         />
                                     </div>
                                     <div className="p-6">
-                                        <h4 className="font-bold mb-2">{relatedProject.title}</h4>
-                                        <p className="text-gray-600 text-sm mb-4">
-                                            {relatedProject.description.slice(0, 80)}...
+                                        <h4 className="font-heading font-bold text-white mb-2">
+                                            {relatedProject.title}
+                                        </h4>
+                                        <p className="text-slate-400 text-sm mb-4">
+                                            {relatedProject.description.slice(0, 85)}...
                                         </p>
                                         <Link
                                             to={`/projects/${relatedProject.id}`}
-                                            className="text-primary hover:text-secondary font-semibold"
+                                            className="font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white inline-flex items-center gap-2"
                                         >
-                                            View Project →
+                                            <span>View Project</span>
+                                            <FaArrowRight />
                                         </Link>
                                     </div>
                                 </Card>

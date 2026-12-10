@@ -19,17 +19,15 @@ const ContactForm = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-        // Clear error for this field
+        setFormData((prev) => ({ ...prev, [name]: value }));
         if (errors[name]) {
-            setErrors(prev => ({ ...prev, [name]: '' }));
+            setErrors((prev) => ({ ...prev, [name]: '' }));
         }
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // Validate form
         const validation = validateContactForm(formData);
         if (!validation.isValid) {
             setErrors(validation.errors);
@@ -42,7 +40,7 @@ const ContactForm = () => {
             setSuccess(true);
             setFormData({ name: '', email: '', subject: '', phone: '', message: '' });
             setTimeout(() => setSuccess(false), 5000);
-        } catch (error) {
+        } catch {
             setErrors({ submit: 'Failed to send message. Please try again.' });
         } finally {
             setLoading(false);
@@ -50,11 +48,11 @@ const ContactForm = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
             {success && (
                 <Alert
                     type="success"
-                    message="Thank you for your message! We'll get back to you soon."
+                    message="Thank you for your message! Our team will get back to you within 24 hours."
                     autoClose
                     duration={5000}
                 />
@@ -65,103 +63,112 @@ const ContactForm = () => {
                     type="error"
                     message={errors.submit}
                     dismissible
-                    onClose={() => setErrors(prev => ({ ...prev, submit: '' }))}
+                    onClose={() => setErrors((prev) => ({ ...prev, submit: '' }))}
                 />
             )}
 
-            {/* Name */}
-            <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Name *
-                </label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className={`input-field ${errors.name ? 'border-red-500' : ''}`}
-                    placeholder="Your name"
-                />
-                {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label
+                        htmlFor="name"
+                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                    >
+                        Name *
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        className={`input-field ${errors.name ? 'border-rose-500/80' : ''}`}
+                        placeholder="Your full name"
+                    />
+                    {errors.name && <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>}
+                </div>
+
+                <div>
+                    <label
+                        htmlFor="email"
+                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                    >
+                        Email *
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        className={`input-field ${errors.email ? 'border-rose-500/80' : ''}`}
+                        placeholder="you@company.com"
+                    />
+                    {errors.email && <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>}
+                </div>
             </div>
 
-            {/* Email */}
-            <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email *
-                </label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className={`input-field ${errors.email ? 'border-red-500' : ''}`}
-                    placeholder="your.email@example.com"
-                />
-                {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label
+                        htmlFor="subject"
+                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                    >
+                        Subject *
+                    </label>
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        className={`input-field ${errors.subject ? 'border-rose-500/80' : ''}`}
+                        placeholder="Web App, Redesign, SEO..."
+                    />
+                    {errors.subject && (
+                        <p className="mt-1.5 text-xs text-rose-400">{errors.subject}</p>
+                    )}
+                </div>
+
+                <div>
+                    <label
+                        htmlFor="phone"
+                        className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                    >
+                        Phone (Optional)
+                    </label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        className={`input-field ${errors.phone ? 'border-rose-500/80' : ''}`}
+                        placeholder="+91 98765 43210"
+                    />
+                    {errors.phone && <p className="mt-1.5 text-xs text-rose-400">{errors.phone}</p>}
+                </div>
             </div>
 
-            {/* Subject */}
             <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                    Subject *
-                </label>
-                <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className={`input-field ${errors.subject ? 'border-red-500' : ''}`}
-                    placeholder="Project Inquiry, Support, etc."
-                />
-                {errors.subject && <p className="mt-1 text-sm text-red-600">{errors.subject}</p>}
-            </div>
-
-            {/* Phone */}
-            <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone (Optional)
-                </label>
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className={`input-field ${errors.phone ? 'border-red-500' : ''}`}
-                    placeholder="+1 (555) 123-4567"
-                />
-                {errors.phone && <p className="mt-1 text-sm text-red-600">{errors.phone}</p>}
-            </div>
-
-            {/* Message */}
-            <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                    Message *
+                <label
+                    htmlFor="message"
+                    className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                >
+                    Project Brief *
                 </label>
                 <textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    rows={6}
-                    className={`input-field resize-none ${errors.message ? 'border-red-500' : ''}`}
-                    placeholder="Tell us about your project..."
+                    rows={5}
+                    className={`input-field resize-none ${errors.message ? 'border-rose-500/80' : ''}`}
+                    placeholder="Tell us about your goals, timeline, and budget..."
                 />
-                {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message}</p>}
+                {errors.message && <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>}
             </div>
 
-            {/* Submit Button */}
-            <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                loading={loading}
-                className="w-full"
-            >
+            <Button type="submit" variant="primary" size="lg" loading={loading} className="w-full">
                 Send Message
             </Button>
         </form>

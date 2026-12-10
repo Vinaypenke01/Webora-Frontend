@@ -1,5 +1,6 @@
 import { FaTimes } from 'react-icons/fa';
 import { useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Modal = ({
     isOpen,
@@ -8,9 +9,8 @@ const Modal = ({
     children,
     footer,
     size = 'md',
-    closeOnBackdrop = true
+    closeOnBackdrop = true,
 }) => {
-    // Prevent body scroll when modal is open
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = 'hidden';
@@ -22,8 +22,6 @@ const Modal = ({
             document.body.style.overflow = 'unset';
         };
     }, [isOpen]);
-
-    if (!isOpen) return null;
 
     const sizes = {
         sm: 'max-w-md',
@@ -39,36 +37,51 @@ const Modal = ({
     };
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in p-4"
-            onClick={handleBackdropClick}
-        >
-            <div className={`bg-white rounded-xl shadow-2xl ${sizes[size]} w-full animate-scale-in`}>
-                {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b">
-                    <h3 className="text-2xl font-bold text-gray-900">{title}</h3>
-                    <button
-                        onClick={onClose}
-                        className="text-gray-400 hover:text-gray-600 transition-colors"
-                        aria-label="Close modal"
+        <AnimatePresence>
+            {isOpen && (
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4"
+                    onClick={handleBackdropClick}
+                >
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.94, y: 16 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className={`rgb-border bg-obsidian-300/95 backdrop-blur-2xl rounded-2xl shadow-glow-rgb ${sizes[size]} w-full overflow-hidden`}
                     >
-                        <FaTimes className="text-2xl" />
-                    </button>
-                </div>
+                        {/* Header */}
+                        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+                            <h3 className="text-xl md:text-2xl font-heading font-bold text-white">
+                                {title}
+                            </h3>
+                            <button
+                                onClick={onClose}
+                                className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-cyber-cyan/50 transition-all"
+                                aria-label="Close modal"
+                            >
+                                <FaTimes className="text-base" />
+                            </button>
+                        </div>
 
-                {/* Body */}
-                <div className="p-6 max-h-[70vh] overflow-y-auto">
-                    {children}
-                </div>
+                        {/* Body */}
+                        <div className="p-6 max-h-[70vh] overflow-y-auto text-slate-200">
+                            {children}
+                        </div>
 
-                {/* Footer */}
-                {footer && (
-                    <div className="flex items-center justify-end gap-4 p-6 border-t bg-gray-50 rounded-b-xl">
-                        {footer}
-                    </div>
-                )}
-            </div>
-        </div>
+                        {/* Footer */}
+                        {footer && (
+                            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-white/10 bg-white/[0.02]">
+                                {footer}
+                            </div>
+                        )}
+                    </motion.div>
+                </motion.div>
+            )}
+        </AnimatePresence>
     );
 };
 

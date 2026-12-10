@@ -15,7 +15,7 @@ const SiteSettings = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
     const handleSubmit = async (e) => {
@@ -30,18 +30,23 @@ const SiteSettings = () => {
     };
 
     return (
-        <div>
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Site Settings</h1>
-                <p className="text-gray-600">Update your website settings and contact information</p>
+        <div className="space-y-6">
+            <div>
+                <span className="cyber-badge mb-2">CONFIGURATION // SYSTEM</span>
+                <h1 className="text-3xl font-heading font-bold text-white mb-1">Site Settings</h1>
+                <p className="text-slate-400 text-sm">
+                    Update your global agency contact information and branding.
+                </p>
             </div>
 
-            {success && <Alert type="success" message={success} autoClose className="mb-6" />}
+            {success && <Alert type="success" message={success} autoClose />}
 
-            <Card className="max-w-2xl">
-                <form onSubmit={handleSubmit} className="space-y-6">
+            <Card variant="rgb" hover={false} className="max-w-2xl">
+                <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                        <label className="block text-sm font-medium mb-2">Email</label>
+                        <label className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2">
+                            Email
+                        </label>
                         <input
                             name="email"
                             type="email"
@@ -52,7 +57,9 @@ const SiteSettings = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium mb-2">Phone</label>
+                        <label className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2">
+                            Phone
+                        </label>
                         <input
                             name="phone"
                             type="tel"
@@ -63,7 +70,9 @@ const SiteSettings = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium mb-2">Address</label>
+                        <label className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2">
+                            Address
+                        </label>
                         <textarea
                             name="address"
                             value={formData.address}

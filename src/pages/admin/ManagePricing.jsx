@@ -115,13 +115,13 @@ const ManagePricing = () => {
                         )}
                         <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
                         <div className="text-3xl font-bold text-primary mb-2"> ₹{plan.price}</div>
-                        <p className="text-gray-600 mb-4">{plan.description}</p>
+                        <p className="text-slate-400 mb-4">{plan.description}</p>
                         <ul className="space-y-2 mb-4">
                             {plan.features.map((feature, idx) => (
-                                <li key={idx} className="text-sm text-gray-700">• {feature}</li>
+                                <li key={idx} className="text-sm text-slate-300">• {feature}</li>
                             ))}
                         </ul>
-                        <div className="text-sm text-gray-500 mb-4">
+                        <div className="text-sm text-slate-400 mb-4">
                             Order: {plan.order} | Status: {plan.active ? 'Active' : 'Inactive'}
                         </div>
                         <div className="flex gap-2">

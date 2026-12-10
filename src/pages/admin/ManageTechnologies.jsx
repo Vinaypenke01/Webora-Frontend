@@ -79,9 +79,9 @@ const ManageTechnologies = () => {
                                     <Card key={tech.id} className="text-center">
                                         <IconComponent className="text-5xl mx-auto mb-3" style={{ color: tech.color }} />
                                         <h3 className="font-bold mb-2">{tech.name}</h3>
-                                        <div className="text-xs text-gray-500 mb-3">Order: {tech.order}</div>
+                                        <div className="text-xs text-slate-400 mb-3">Order: {tech.order}</div>
                                         <div className="flex gap-1 justify-center">
-                                            <button onClick={() => handleEdit(tech)} className="p-2 hover:bg-gray-100 rounded">
+                                            <button onClick={() => handleEdit(tech)} className="p-2 hover:bg-white/10 rounded-lg text-slate-300 hover:text-cyber-cyan transition-colors">
                                                 <FaEdit />
                                             </button>
                                             <button onClick={() => handleDelete(tech.id)} className="p-2 hover:bg-red-100 rounded text-red-600">

@@ -114,8 +114,8 @@ const ManageProjects = () => {
         <div>
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">Manage Projects</h1>
-                    <p className="text-gray-600">Add, edit, or remove your portfolio projects</p>
+                    <h1 className="text-3xl font-heading font-bold text-white mb-2">Manage Projects</h1>
+                    <p className="text-slate-400">Add, edit, or remove your portfolio projects</p>
                 </div>
                 <Button variant="primary" icon={<FaPlus />} onClick={() => handleOpenModal()}>
                     Add Project
@@ -147,7 +147,7 @@ const ManageProjects = () => {
                                                 </span>
                                             )}
                                         </div>
-                                        <p className="text-gray-600 mb-4 text-sm">{project.description.slice(0, 100)}...</p>
+                                        <p className="text-slate-400 mb-4 text-sm">{project.description.slice(0, 100)}...</p>
                                         <div className="flex gap-2">
                                             <Button variant="outline" size="sm" icon={<FaEdit />} onClick={() => handleOpenModal(project)}>
                                                 Edit
@@ -227,7 +227,7 @@ const ManageProjects = () => {
                             accept="image/*"
                             required={!editingProject}
                         />
-                        {editingProject && <p className="text-xs text-gray-500 mt-1">Leave empty to keep current image</p>}
+                        {editingProject && <p className="text-xs text-slate-400 mt-1">Leave empty to keep current image</p>}
                     </div>
                     <div>
                         <label className="block text-sm font-medium mb-2">Tech Stack (comma-separated) *</label>

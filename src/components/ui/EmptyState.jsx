@@ -10,18 +10,20 @@ const EmptyState = ({
     actionLabel,
     actionLink,
     onAction,
-    className = ''
+    className = '',
 }) => {
     return (
-        <div className={`flex flex-col items-center justify-center py-12 px-4 text-center rounded-lg bg-gray-50 border-2 border-dashed border-gray-200 ${className}`}>
-            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4 shadow-sm">
-                <Icon className="text-3xl text-gray-400" />
+        <div
+            className={`flex flex-col items-center justify-center py-14 px-6 text-center rounded-2xl bg-white/[0.03] border border-dashed border-white/15 backdrop-blur-md ${className}`}
+        >
+            <div className="w-16 h-16 bg-cyber-cyan/10 border border-cyber-cyan/25 rounded-2xl flex items-center justify-center mb-4 shadow-glow-cyan">
+                <Icon className="text-3xl text-cyber-cyan" />
             </div>
-            <h3 className="text-xl font-bold text-gray-800 mb-2">{title}</h3>
-            <p className="text-gray-500 max-w-md mb-6">{description}</p>
+            <h3 className="text-xl font-heading font-bold text-white mb-2">{title}</h3>
+            <p className="text-slate-400 max-w-md mb-6 text-sm md:text-base">{description}</p>
 
-            {actionLabel && (
-                actionLink ? (
+            {actionLabel &&
+                (actionLink ? (
                     <Link to={actionLink}>
                         <Button variant="primary" size="md">
                             {actionLabel}
@@ -31,8 +33,7 @@ const EmptyState = ({
                     <Button variant="primary" size="md" onClick={onAction}>
                         {actionLabel}
                     </Button>
-                ) : null
-            )}
+                ) : null)}
         </div>
     );
 };
@@ -44,7 +45,7 @@ EmptyState.propTypes = {
     actionLabel: PropTypes.string,
     actionLink: PropTypes.string,
     onAction: PropTypes.func,
-    className: PropTypes.string
+    className: PropTypes.string,
 };
 
 export default EmptyState;

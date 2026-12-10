@@ -4,7 +4,7 @@ const Pagination = ({
     currentPage,
     totalPages,
     onPageChange,
-    maxVisible = 5
+    maxVisible = 5,
 }) => {
     if (totalPages <= 1) return null;
 
@@ -15,7 +15,6 @@ const Pagination = ({
         let startPage = Math.max(1, currentPage - halfVisible);
         let endPage = Math.min(totalPages, currentPage + halfVisible);
 
-        // Adjust if we're near the start or end
         if (currentPage <= halfVisible) {
             endPage = Math.min(totalPages, maxVisible);
         }
@@ -32,63 +31,58 @@ const Pagination = ({
 
     const pages = getPageNumbers();
 
+    const baseBtn =
+        'px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:border-cyber-cyan/50 hover:bg-white/[0.08] transition-all font-mono text-sm';
+
     return (
-        <div className="flex items-center justify-center space-x-2">
-            {/* Previous Button */}
+        <div className="flex items-center justify-center gap-2">
             <button
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-3 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className={`${baseBtn} disabled:opacity-40 disabled:cursor-not-allowed`}
                 aria-label="Previous page"
             >
                 <FaChevronLeft />
             </button>
 
-            {/* First page */}
             {pages[0] > 1 && (
                 <>
-                    <button
-                        onClick={() => onPageChange(1)}
-                        className="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
-                    >
+                    <button onClick={() => onPageChange(1)} className={baseBtn}>
                         1
                     </button>
-                    {pages[0] > 2 && <span className="px-2">...</span>}
+                    {pages[0] > 2 && <span className="px-2 text-slate-500">...</span>}
                 </>
             )}
 
-            {/* Page numbers */}
             {pages.map((page) => (
                 <button
                     key={page}
                     onClick={() => onPageChange(page)}
-                    className={`px-4 py-2 rounded-lg border transition-colors ${currentPage === page
-                            ? 'bg-primary text-white border-primary'
-                            : 'border-gray-300 hover:bg-gray-50'
-                        }`}
+                    className={`px-4 py-2 rounded-xl font-mono text-sm transition-all ${
+                        currentPage === page
+                            ? 'bg-gradient-to-r from-cyber-cyan to-cyber-indigo text-obsidian font-bold shadow-glow-cyan'
+                            : baseBtn
+                    }`}
                 >
                     {page}
                 </button>
             ))}
 
-            {/* Last page */}
             {pages[pages.length - 1] < totalPages && (
                 <>
-                    {pages[pages.length - 1] < totalPages - 1 && <span className="px-2">...</span>}
-                    <button
-                        onClick={() => onPageChange(totalPages)}
-                        className="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
-                    >
+                    {pages[pages.length - 1] < totalPages - 1 && (
+                        <span className="px-2 text-slate-500">...</span>
+                    )}
+                    <button onClick={() => onPageChange(totalPages)} className={baseBtn}>
                         {totalPages}
                     </button>
                 </>
             )}
 
-            {/* Next Button */}
             <button
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-3 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className={`${baseBtn} disabled:opacity-40 disabled:cursor-not-allowed`}
                 aria-label="Next page"
             >
                 <FaChevronRight />

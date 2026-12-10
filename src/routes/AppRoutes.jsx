@@ -42,7 +42,7 @@ const ProtectedRoute = ({ children }) => {
     const { isAuthenticated, loading } = useAuth();
 
     if (loading) {
-        return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+        return <LoadingFallback />;
     }
 
     return isAuthenticated() ? children : <Navigate to="/admin/login" replace />;
@@ -67,8 +67,8 @@ const AppRoutes = () => {
                         <Route path="blog" element={<Blog />} />
                         <Route path="blog/:slug" element={<BlogDetail />} />
                         <Route path="create-admin" element={<CreateAdmin />} />
-                        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                        <Route path="terms-and-conditions" element={<TermsAndConditions />} />
+                        <Route path="privacy-policy" element={<PrivacyPolicy />} />
                 </Route>
 
                     {/* Admin Login (not protected) */}
@@ -97,7 +97,23 @@ const AppRoutes = () => {
                     </Route>
 
                     {/* 404 */}
-                    <Route path="*" element={<div className="min-h-screen flex items-center justify-center"><h1>404 - Page Not Found</h1></div>} />
+                    <Route
+                        path="*"
+                        element={
+                            <div className="min-h-screen bg-obsidian text-white flex flex-col items-center justify-center p-6 text-center">
+                                <span className="cyber-badge mb-4">ERROR // 404</span>
+                                <h1 className="text-5xl md:text-6xl font-heading font-bold text-rgb-gradient mb-4">
+                                    Signal Lost
+                                </h1>
+                                <p className="text-slate-400 max-w-md mb-8">
+                                    The route you requested does not exist on this network.
+                                </p>
+                                <a href="/" className="btn btn-rgb">
+                                    Return Home
+                                </a>
+                            </div>
+                        }
+                    />
                 </Routes>
             </Suspense>
             <CookieBanner />

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Button from '../../components/ui/Button';
 import Alert from '../../components/ui/Alert';
+import AmbientBackground from '../../components/ui/AmbientBackground';
 import { FaEye, FaEyeSlash, FaArrowLeft } from 'react-icons/fa';
 import logo from '../../assets/logo.png';
 
@@ -19,7 +20,7 @@ const Login = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData((prev) => ({ ...prev, [name]: value }));
         setError('');
     };
 
@@ -31,7 +32,7 @@ const Login = () => {
         try {
             await login(formData);
             navigate('/admin/dashboard');
-        } catch (err) {
+        } catch {
             setError('Invalid credentials. Please try again.');
         } finally {
             setLoading(false);
@@ -39,36 +40,48 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen hero-gradient flex items-center justify-center p-4">
-            <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8 relative overflow-hidden">
-                {/* Back Button */}
+        <div className="min-h-screen relative bg-obsidian flex items-center justify-center p-4 overflow-hidden">
+            <AmbientBackground variant="hero" />
+
+            <div className="relative z-10 max-w-md w-full rgb-border bg-obsidian-300/90 backdrop-blur-2xl rounded-3xl shadow-glow-rgb p-8">
                 <button
                     onClick={() => navigate('/')}
-                    className="absolute top-6 left-6 text-gray-500 hover:text-primary transition-colors flex items-center gap-2 text-sm font-medium group"
+                    className="mb-6 text-slate-400 hover:text-cyber-cyan transition-colors inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider group"
                 >
                     <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
                     Back to Home
                 </button>
 
-                <div className="text-center mb-8 mt-4">
-                    <img src={logo} alt="Digital Core" className="h-16 mx-auto mb-4" />
-                    <h2 className="text-3xl font-bold text-gray-900">Admin Login</h2>
-                    <p className="text-gray-600 mt-2">Sign in to access the admin panel</p>
+                <div className="text-center mb-8">
+                    <img
+                        src={logo}
+                        alt="Digital Core"
+                        className="h-14 mx-auto mb-4 brightness-110"
+                    />
+                    <span className="cyber-badge mb-3">AUTHORIZED ACCESS</span>
+                    <h2 className="text-3xl font-heading font-bold text-white">Admin Console</h2>
+                    <p className="text-slate-400 text-sm mt-1.5">
+                        Authenticate to manage DigitalCore systems
+                    </p>
                 </div>
 
                 {error && (
-                    <Alert
-                        type="error"
-                        message={error}
-                        dismissible
-                        onClose={() => setError('')}
-                        className="mb-6"
-                    />
+                    <div className="mb-6">
+                        <Alert
+                            type="error"
+                            message={error}
+                            dismissible
+                            onClose={() => setError('')}
+                        />
+                    </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label
+                            htmlFor="email"
+                            className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                        >
                             Email
                         </label>
                         <input
@@ -82,28 +95,32 @@ const Login = () => {
                             required
                         />
                     </div>
-                    <div className="relative">
-                        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+
+                    <div>
+                        <label
+                            htmlFor="password"
+                            className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+                        >
                             Password
                         </label>
                         <div className="relative">
                             <input
-                                type={showPassword ? "text" : "password"}
+                                type={showPassword ? 'text' : 'password'}
                                 id="password"
                                 name="password"
                                 value={formData.password}
                                 onChange={handleChange}
-                                className="input-field pr-12 text-gray-900 bg-white"
+                                className="input-field pr-12"
                                 placeholder="••••••••"
                                 required
                             />
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition-colors focus:outline-none"
-                                aria-label={showPassword ? "Hide password" : "Show password"}
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyber-cyan transition-colors"
+                                aria-label={showPassword ? 'Hide password' : 'Show password'}
                             >
-                                {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
+                                {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
                             </button>
                         </div>
                     </div>
@@ -113,13 +130,13 @@ const Login = () => {
                         variant="primary"
                         size="lg"
                         loading={loading}
-                        className="w-full h-12 text-lg font-semibold"
+                        className="w-full"
                     >
                         Sign In
                     </Button>
                 </form>
-            </div >
-        </div >
+            </div>
+        </div>
     );
 };
 

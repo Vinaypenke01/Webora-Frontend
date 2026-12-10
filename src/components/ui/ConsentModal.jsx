@@ -26,7 +26,7 @@ const ConsentModal = ({ isOpen, onClose, onSuccess }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!formData.is_consented) {
-            setError("You must agree to the terms and conditions.");
+            setError('You must agree to the terms and conditions.');
             return;
         }
 
@@ -39,7 +39,10 @@ const ConsentModal = ({ isOpen, onClose, onSuccess }) => {
             onClose();
         } catch (err) {
             console.error('Consent submission error:', err);
-            setError(err.response?.data?.message || "Failed to submit consent. Please check your details.");
+            setError(
+                err.response?.data?.message ||
+                    'Failed to submit consent. Please check your details.'
+            );
         } finally {
             setLoading(false);
         }
@@ -47,7 +50,7 @@ const ConsentModal = ({ isOpen, onClose, onSuccess }) => {
 
     const footer = (
         <div className="flex justify-end gap-3 w-full">
-            <Button variant="outline" onClick={onClose} disabled={loading}>
+            <Button variant="glass" onClick={onClose} disabled={loading}>
                 Cancel
             </Button>
             <Button
@@ -71,27 +74,27 @@ const ConsentModal = ({ isOpen, onClose, onSuccess }) => {
         >
             <form onSubmit={handleSubmit} className="space-y-4">
                 {error && <Alert type="error" message={error} />}
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">Full Name</label>
+                        <label className="text-sm font-medium text-slate-300">Full Name</label>
                         <input
                             type="text"
                             name="full_name"
                             required
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+                            className="input-field py-2.5"
                             placeholder="John Doe"
                             value={formData.full_name}
                             onChange={handleChange}
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">Email Address</label>
+                        <label className="text-sm font-medium text-slate-300">Email Address</label>
                         <input
                             type="email"
                             name="email"
                             required
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+                            className="input-field py-2.5"
                             placeholder="john@example.com"
                             value={formData.email}
                             onChange={handleChange}
@@ -101,24 +104,24 @@ const ConsentModal = ({ isOpen, onClose, onSuccess }) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">Mobile Number</label>
+                        <label className="text-sm font-medium text-slate-300">Mobile Number</label>
                         <input
                             type="tel"
                             name="mobile_number"
                             required
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
-                            placeholder="+1 234 567 890"
+                            className="input-field py-2.5"
+                            placeholder="+91 98765 43210"
                             value={formData.mobile_number}
                             onChange={handleChange}
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">Business Name</label>
+                        <label className="text-sm font-medium text-slate-300">Business Name</label>
                         <input
                             type="text"
                             name="business_name"
                             required
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+                            className="input-field py-2.5"
                             placeholder="Your Company Ltd"
                             value={formData.business_name}
                             onChange={handleChange}
@@ -126,21 +129,26 @@ const ConsentModal = ({ isOpen, onClose, onSuccess }) => {
                     </div>
                 </div>
 
-                <div className="pt-4 border-t">
+                <div className="pt-4 border-t border-white/10">
                     <div className="flex items-start gap-3">
                         <input
                             type="checkbox"
                             id="is_consented"
                             name="is_consented"
-                            className="mt-1 w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary"
+                            className="mt-1 w-5 h-5 rounded border-white/20 bg-white/5 accent-cyber-cyan"
                             checked={formData.is_consented}
                             onChange={handleChange}
                         />
-                        <label htmlFor="is_consented" className="text-sm text-gray-600 leading-relaxed">
-                            I hereby confirm that I have read, understood and agree to be bound by the 
-                            <span className="text-primary font-semibold mx-1">Terms and Conditions</span> 
-                            and Privacy Policy of Digital Core. I authorize the collection and processing 
-                            of my data as described.
+                        <label
+                            htmlFor="is_consented"
+                            className="text-sm text-slate-300 leading-relaxed"
+                        >
+                            I hereby confirm that I have read, understood and agree to be bound by the
+                            <span className="text-cyber-cyan font-semibold mx-1">
+                                Terms and Conditions
+                            </span>
+                            and Privacy Policy of Digital Core. I authorize the collection and
+                            processing of my data as described.
                         </label>
                     </div>
                 </div>

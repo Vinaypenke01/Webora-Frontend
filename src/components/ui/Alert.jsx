@@ -7,70 +7,67 @@ const Alert = ({
     dismissible = true,
     autoClose = false,
     duration = 5000,
-    onClose
+    onClose,
 }) => {
     const [visible, setVisible] = useState(true);
-
-    useEffect(() => {
-        if (autoClose) {
-            const timer = setTimeout(() => {
-                handleClose();
-            }, duration);
-
-            return () => clearTimeout(timer);
-        }
-    }, [autoClose, duration]);
 
     const handleClose = () => {
         setVisible(false);
         if (onClose) onClose();
     };
 
+    useEffect(() => {
+        if (autoClose) {
+            const timer = setTimeout(() => {
+                setVisible(false);
+                if (onClose) onClose();
+            }, duration);
+
+            return () => clearTimeout(timer);
+        }
+    }, [autoClose, duration, onClose]);
+
     if (!visible) return null;
 
     const types = {
         success: {
-            bg: 'bg-green-50',
-            border: 'border-green-500',
-            text: 'text-green-800',
+            bg: 'bg-emerald-500/10 border-emerald-400/40',
+            text: 'text-emerald-200',
             icon: FaCheckCircle,
-            iconColor: 'text-green-500',
+            iconColor: 'text-cyber-mint',
         },
         error: {
-            bg: 'bg-red-50',
-            border: 'border-red-500',
-            text: 'text-red-800',
+            bg: 'bg-rose-500/10 border-rose-400/40',
+            text: 'text-rose-200',
             icon: FaExclamationCircle,
-            iconColor: 'text-red-500',
+            iconColor: 'text-rose-400',
         },
         warning: {
-            bg: 'bg-yellow-50',
-            border: 'border-yellow-500',
-            text: 'text-yellow-800',
+            bg: 'bg-amber-500/10 border-amber-400/40',
+            text: 'text-amber-200',
             icon: FaExclamationCircle,
-            iconColor: 'text-yellow-500',
+            iconColor: 'text-cyber-amber',
         },
         info: {
-            bg: 'bg-blue-50',
-            border: 'border-blue-500',
-            text: 'text-blue-800',
+            bg: 'bg-cyber-cyan/10 border-cyber-cyan/40',
+            text: 'text-cyan-100',
             icon: FaInfoCircle,
-            iconColor: 'text-blue-500',
+            iconColor: 'text-cyber-cyan',
         },
     };
 
-    const config = types[type];
+    const config = types[type] || types.info;
     const Icon = config.icon;
 
     return (
-        <div className={`${config.bg} ${config.border} border-l-4 p-4 rounded-lg animate-slide-down`}>
-            <div className="flex items-start">
-                <Icon className={`${config.iconColor} text-xl mt-0.5 flex-shrink-0`} />
-                <p className={`${config.text} ml-3 flex-1`}>{message}</p>
+        <div className={`${config.bg} border backdrop-blur-md p-4 rounded-xl animate-slide-down`}>
+            <div className="flex items-start gap-3">
+                <Icon className={`${config.iconColor} text-lg mt-0.5 shrink-0`} />
+                <p className={`${config.text} text-sm flex-1 leading-relaxed`}>{message}</p>
                 {dismissible && (
                     <button
                         onClick={handleClose}
-                        className={`${config.text} hover:opacity-70 ml-4 flex-shrink-0`}
+                        className={`${config.text} hover:text-white transition-colors shrink-0`}
                         aria-label="Close alert"
                     >
                         <FaTimes />

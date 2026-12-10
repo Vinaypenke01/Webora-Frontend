@@ -63,14 +63,14 @@ const ManageTestimonials = () => {
                             <img src={test.avatar || 'https://via.placeholder.com/50'} alt={test.name} className="w-12 h-12 rounded-full mr-3" />
                             <div>
                                 <h3 className="font-bold">{test.name}</h3>
-                                <p className="text-sm text-gray-600">{test.role} at {test.company}</p>
+                                <p className="text-sm text-cyber-cyan">{test.role} at {test.company}</p>
                             </div>
                         </div>
                         <div className="flex mb-2">
                             {[...Array(test.rating)].map((_, i) => <FaStar key={i} className="text-yellow-400" />)}
                         </div>
-                        <p className="text-gray-700 mb-3 italic text-sm">"{test.content}"</p>
-                        <div className="text-xs text-gray-500 mb-3">
+                        <p className="text-slate-300 mb-3 italic text-sm">"{test.content}"</p>
+                        <div className="text-xs text-slate-400 mb-3">
                             Order: {test.order} | {test.featured ? 'Featured' : 'Regular'} | {test.active ? 'Active' : 'Inactive'}
                         </div>
                         <div className="flex gap-2">

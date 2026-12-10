@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCookieBite, FaTimes } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -23,39 +23,47 @@ const CookieBanner = () => {
         <AnimatePresence>
             {isVisible && (
                 <motion.div
-                    initial={{ y: 100, opacity: 0 }}
+                    initial={{ y: 80, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 100, opacity: 0 }}
-                    className="fixed bottom-6 left-6 right-6 md:left-auto md:right-12 md:max-w-md z-50"
+                    exit={{ y: 80, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="fixed bottom-5 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50"
                 >
-                    <div className="bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+                    <div className="rgb-border bg-obsidian-300/95 backdrop-blur-2xl rounded-2xl shadow-glow-rgb p-5">
                         <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600 shrink-0">
-                                <FaCookieBite size={24} />
+                            <div className="w-11 h-11 bg-cyber-cyan/15 border border-cyber-cyan/30 rounded-xl flex items-center justify-center text-cyber-cyan shrink-0">
+                                <FaCookieBite size={20} />
                             </div>
                             <div className="flex-1">
-                                <h3 className="text-lg font-bold text-gray-900 flex items-center justify-between">
-                                    Cookie Consent
-                                    <button 
+                                <div className="flex items-center justify-between gap-2">
+                                    <h3 className="text-base font-heading font-bold text-white">
+                                        Cookie Preferences
+                                    </h3>
+                                    <button
                                         onClick={() => setIsVisible(false)}
-                                        className="text-gray-400 hover:text-gray-600 transition-colors"
+                                        className="text-slate-400 hover:text-white transition-colors"
+                                        aria-label="Dismiss cookie banner"
                                     >
                                         <FaTimes />
                                     </button>
-                                </h3>
-                                <p className="text-gray-600 text-sm mt-1">
-                                    We use cookies to enhance your experience and analyze our traffic. By clicking "Accept", you consent to our use of cookies. Read our <Link to="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</Link> for more info.
+                                </div>
+                                <p className="text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                    We use cookies to optimize performance and analyze traffic. See our{' '}
+                                    <Link to="/privacy-policy" className="text-cyber-cyan hover:underline">
+                                        Privacy Policy
+                                    </Link>
+                                    .
                                 </p>
-                                <div className="mt-4 flex gap-3">
+                                <div className="mt-4 flex gap-2.5">
                                     <button
                                         onClick={handleAccept}
-                                        className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-xl font-semibold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200"
+                                        className="flex-1 btn-primary py-2 px-4 rounded-xl text-xs sm:text-sm font-semibold"
                                     >
-                                        Accept
+                                        Accept All
                                     </button>
                                     <button
                                         onClick={() => setIsVisible(false)}
-                                        className="bg-gray-100 text-gray-700 py-2 px-4 rounded-xl font-semibold hover:bg-gray-200 transition-all"
+                                        className="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.12] hover:text-white transition-all"
                                     >
                                         Decline
                                     </button>

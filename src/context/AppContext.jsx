@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import api from '../services/api';
 import * as mockData from '../data/mockData';
-import Loader from '../components/ui/Loader';
 
 const AppContext = createContext();
 
@@ -223,10 +222,6 @@ export const AppProvider = ({ children }) => {
         deleteTestimonial,
         teamMembers: mockData.teamMembers,
     };
-
-    if (loading) {
-        return <Loader fullScreen text="Loading DigitalCore..." />;
-    }
 
     return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

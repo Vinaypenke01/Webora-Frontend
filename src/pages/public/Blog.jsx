@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
+import { FaBlog, FaArrowRight } from 'react-icons/fa';
 import PageHeader from '../../components/ui/PageHeader';
 import Card from '../../components/ui/Card';
+import Button from '../../components/ui/Button';
 import Pagination from '../../components/ui/Pagination';
 import EmptyState from '../../components/ui/EmptyState';
-import { FaBlog } from 'react-icons/fa';
+import Loader from '../../components/ui/Loader';
+import Reveal from '../../components/ui/Reveal';
 
 const Blog = () => {
     const { blogs, loading } = useApp();
@@ -19,79 +22,120 @@ const Blog = () => {
     const featuredBlog = blogs[0];
 
     if (loading) {
-        return <div className="min-h-screen flex items-center justify-center">Loading Blog...</div>;
+        return (
+            <div className="min-h-screen bg-obsidian flex items-center justify-center">
+                <Loader text="Loading Articles..." />
+            </div>
+        );
     }
 
     return (
-        <div>
+        <div className="bg-obsidian text-slate-100">
             <PageHeader
+                badge="JOURNAL // INSIGHTS"
                 title="Our Blog"
-                subtitle="Insights, tips, and news from the world of web development"
+                subtitle="Engineering deep dives, UI/UX trends, and digital strategy from our studio"
                 breadcrumbs={[
                     { name: 'Home', path: '/' },
                     { name: 'Blog' },
                 ]}
             />
 
-            <section className="section-padding bg-white">
+            <section className="section-padding">
                 <div className="container-custom">
                     {/* Featured Post */}
                     {featuredBlog && (
-                        <Card className="mb-12 overflow-hidden p-0">
-                            <div className="grid grid-cols-1 md:grid-cols-2">
-                                <div className="aspect-video md:aspect-square overflow-hidden">
-                                    <img
-                                        src={featuredBlog.featuredImage || 'https://via.placeholder.com/800x450?text=Blog+Post'}
-                                        alt={featuredBlog.title}
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-                                <div className="p-8 flex flex-col justify-center">
-                                    <span className="text-primary font-semibold mb-2">{featuredBlog.category}</span>
-                                    <h2 className="text-3xl font-bold mb-4">{featuredBlog.title}</h2>
-                                    <p className="text-gray-600 mb-4">{featuredBlog.excerpt}</p>
-                                    <div className="flex items-center text-sm text-gray-500 mb-6">
-                                        <span>{featuredBlog.author}</span>
-                                        <span className="mx-2">•</span>
-                                        <span>{featuredBlog.publishedDate}</span>
-                                        <span className="mx-2">•</span>
-                                        <span>{featuredBlog.readTime}</span>
+                        <Reveal className="mb-14">
+                            <Card variant="rgb" padding={false} className="overflow-hidden">
+                                <div className="grid grid-cols-1 md:grid-cols-2">
+                                    <div className="aspect-video md:aspect-auto overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+                                        <img
+                                            src={
+                                                featuredBlog.featuredImage ||
+                                                'https://via.placeholder.com/800x450?text=Blog+Post'
+                                            }
+                                            alt={featuredBlog.title}
+                                            className="w-full h-full object-cover"
+                                        />
                                     </div>
-                                    <Link to={`/blog/${featuredBlog.slug}`} className="btn btn-primary inline-block w-fit">
-                                        Read More
-                                    </Link>
+                                    <div className="p-8 md:p-10 flex flex-col justify-center">
+                                        <span className="cyber-badge w-fit mb-4">
+                                            FEATURED // {featuredBlog.category}
+                                        </span>
+                                        <h2 className="text-2xl md:text-3xl font-heading font-bold text-white mb-4">
+                                            {featuredBlog.title}
+                                        </h2>
+                                        <p className="text-slate-300 mb-5 leading-relaxed">
+                                            {featuredBlog.excerpt}
+                                        </p>
+                                        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400 mb-6">
+                                            <span>{featuredBlog.author}</span>
+                                            <span className="text-cyber-cyan">•</span>
+                                            <span>{featuredBlog.publishedDate}</span>
+                                            <span className="text-cyber-cyan">•</span>
+                                            <span>{featuredBlog.readTime}</span>
+                                        </div>
+                                        <Link to={`/blog/${featuredBlog.slug}`} className="w-fit">
+                                            <Button
+                                                variant="primary"
+                                                icon={<FaArrowRight />}
+                                                iconPosition="right"
+                                            >
+                                                Read Article
+                                            </Button>
+                                        </Link>
+                                    </div>
                                 </div>
-                            </div>
-                        </Card>
+                            </Card>
+                        </Reveal>
                     )}
 
                     {/* Blog Grid */}
                     {currentBlogs.length > 0 && (
                         <>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                                {currentBlogs.slice(featuredBlog ? 1 : 0).map(blog => (
-                                    <Card key={blog.id} className="overflow-hidden p-0">
-                                        <div className="aspect-video overflow-hidden">
-                                            <img
-                                                src={blog.featuredImage || 'https://via.placeholder.com/400x250?text=Blog+Post'}
-                                                alt={blog.title}
-                                                className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                                            />
-                                        </div>
-                                        <div className="p-6">
-                                            <span className="text-sm text-primary font-semibold">{blog.category}</span>
-                                            <h3 className="text-xl font-bold mt-2 mb-3">{blog.title}</h3>
-                                            <p className="text-gray-600 mb-4">{blog.excerpt}</p>
-                                            <div className="flex items-center text-sm text-gray-500 mb-4">
-                                                <span>{blog.author}</span>
-                                                <span className="mx-2">•</span>
-                                                <span>{blog.readTime}</span>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-12">
+                                {currentBlogs.slice(featuredBlog ? 1 : 0).map((blog, idx) => (
+                                    <Reveal key={blog.id} delay={idx * 0.05}>
+                                        <Card padding={false} className="group h-full flex flex-col">
+                                            <div className="aspect-video overflow-hidden border-b border-white/10">
+                                                <img
+                                                    src={
+                                                        blog.featuredImage ||
+                                                        'https://via.placeholder.com/400x250?text=Blog+Post'
+                                                    }
+                                                    alt={blog.title}
+                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                />
                                             </div>
-                                            <Link to={`/blog/${blog.slug}`} className="text-primary hover:text-secondary font-semibold">
-                                                Read More →
-                                            </Link>
-                                        </div>
-                                    </Card>
+                                            <div className="p-6 flex-1 flex flex-col justify-between">
+                                                <div>
+                                                    <span className="font-mono text-xs uppercase tracking-wider text-cyber-cyan">
+                                                        {blog.category}
+                                                    </span>
+                                                    <h3 className="text-xl font-heading font-bold text-white mt-2 mb-3 group-hover:text-cyber-cyan transition-colors">
+                                                        {blog.title}
+                                                    </h3>
+                                                    <p className="text-slate-400 text-sm mb-4 line-clamp-3">
+                                                        {blog.excerpt}
+                                                    </p>
+                                                </div>
+                                                <div>
+                                                    <div className="flex items-center gap-2 font-mono text-xs text-slate-500 mb-4">
+                                                        <span>{blog.author}</span>
+                                                        <span>•</span>
+                                                        <span>{blog.readTime}</span>
+                                                    </div>
+                                                    <Link
+                                                        to={`/blog/${blog.slug}`}
+                                                        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyber-cyan hover:text-white transition-colors"
+                                                    >
+                                                        <span>Read More</span>
+                                                        <FaArrowRight />
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </Card>
+                                    </Reveal>
                                 ))}
                             </div>
 
@@ -103,19 +147,18 @@ const Blog = () => {
                                 />
                             )}
                         </>
-
                     )}
 
                     {blogs.length === 0 && (
                         <EmptyState
-                            title="No Blogs Found"
-                            description="Our blog is empty at the moment. Check back soon for updates!"
+                            title="No Articles Found"
+                            description="Our journal is being updated. Check back soon for new engineering posts!"
                             icon={FaBlog}
                         />
                     )}
                 </div>
-            </section >
-        </div >
+            </section>
+        </div>
     );
 };
 

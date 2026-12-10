@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
+import Card from '../../components/ui/Card';
 import ConsentModal from '../../components/ui/ConsentModal';
 import Alert from '../../components/ui/Alert';
 
@@ -14,11 +15,100 @@ const TermsAndConditions = () => {
         setTimeout(() => setShowSuccess(false), 8000);
     };
 
+    const sections = [
+        {
+            title: '1. DEFINITIONS',
+            items: [
+                'Services: Website design, development, deployment, and maintenance',
+                'Deliverables: All outputs provided to the client',
+                'Maintenance Period: 1 year from deployment',
+            ],
+        },
+        {
+            title: '2. SCOPE OF SERVICES',
+            items: [
+                'Website design & development as agreed',
+                'Any extra work is considered Additional Services (extra cost)',
+            ],
+        },
+        {
+            title: '3. PROJECT DELIVERY',
+            items: [
+                'Project is accepted when deployed or approved by client',
+                'All changes must be requested before final deployment',
+            ],
+        },
+        {
+            title: '4. MAINTENANCE',
+            items: [
+                '1 year free maintenance from deployment',
+                'Includes bug fixes, minor updates, and UI improvements',
+            ],
+        },
+        {
+            title: '5. CHANGE REQUEST POLICY',
+            items: [
+                '1 request allowed per month',
+                'Only minor changes included',
+                'Major features will cost extra',
+            ],
+        },
+        {
+            title: '6. TURNAROUND TIME',
+            items: ['2–5 business days for minor fixes or updates'],
+        },
+        {
+            title: '7. INTELLECTUAL PROPERTY',
+            items: [
+                'Ownership transferred after full payment',
+                'Digital Core can showcase work in portfolio',
+            ],
+        },
+        {
+            title: '8. CONFIDENTIALITY',
+            items: [
+                'All data must be kept confidential',
+                'No sharing without prior permission',
+            ],
+        },
+        {
+            title: '9. LIMITATION OF LIABILITY',
+            items: [
+                'No liability for indirect damages',
+                'Maximum liability = fees paid',
+            ],
+        },
+        {
+            title: '10. TERMINATION',
+            items: [
+                '15 days notice required to terminate',
+                'Client must pay for completed work',
+            ],
+        },
+        {
+            title: '11. GOVERNING LAW',
+            items: ['Governed by laws of India'],
+        },
+        {
+            title: '12. DATA PRIVACY & CONSENT',
+            items: [
+                'Client data is collected for service purposes only',
+                'Data is stored securely',
+                'No misuse of information',
+            ],
+        },
+    ];
+
     return (
-        <div className="min-h-screen pb-20">
+        <div className="min-h-screen bg-obsidian text-slate-100 pb-20">
             <PageHeader
+                badge="LEGAL // SERVICE AGREEMENT"
                 title="Terms and Conditions"
-                subtitle="Please read our terms carefully before proceeding with our services."
+                subtitle="Please read our service agreement terms carefully before proceeding."
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Terms & Conditions' },
+                ]}
             />
 
             <div className="max-w-4xl mx-auto px-4 mt-12">
@@ -31,134 +121,44 @@ const TermsAndConditions = () => {
                     </div>
                 )}
 
-                <div className="bg-white rounded-2xl shadow-sm border p-8 md:p-12 space-y-8">
+                <Card hover={false} className="p-8 md:p-12 space-y-8">
+                    {sections.map((section, idx) => (
+                        <section
+                            key={idx}
+                            className="pb-6 border-b border-white/10 last:border-b-0 last:pb-0"
+                        >
+                            <h2 className="text-xl font-heading font-bold text-white mb-3 flex items-center gap-3">
+                                <span className="w-2 h-2 rounded-full bg-cyber-cyan shadow-glow-cyan" />
+                                <span>{section.title}</span>
+                            </h2>
+                            <ul className="list-disc pl-8 text-slate-300 space-y-2 text-sm md:text-base">
+                                {section.items.map((item, i) => (
+                                    <li key={i}>{item}</li>
+                                ))}
+                            </ul>
+                        </section>
+                    ))}
 
-                    {/* 1 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">1. DEFINITIONS</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li><strong>Services:</strong> Website design, development, deployment, and maintenance</li>
-                            <li><strong>Deliverables:</strong> All outputs provided to the client</li>
-                            <li><strong>Maintenance Period:</strong> 1 year from deployment</li>
-                        </ul>
-                    </section>
-
-                    {/* 2 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">2. SCOPE OF SERVICES</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>Website design & development as agreed</li>
-                            <li>Any extra work is considered <strong>Additional Services</strong> (extra cost)</li>
-                        </ul>
-                    </section>
-
-                    {/* 3 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">3. PROJECT DELIVERY</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>Project is accepted when deployed or approved by client</li>
-                            <li>All changes must be requested before final deployment</li>
-                        </ul>
-                    </section>
-
-                    {/* 4 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">4. MAINTENANCE</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>1 year free maintenance from deployment</li>
-                            <li>Includes bug fixes, minor updates, and UI improvements</li>
-                        </ul>
-                    </section>
-
-                    {/* 5 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">5. CHANGE REQUEST POLICY</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>1 request allowed per month</li>
-                            <li>Only minor changes included</li>
-                            <li>Major features will cost extra</li>
-                        </ul>
-                    </section>
-
-                    {/* 6 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">6. TURNAROUND TIME</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>2–5 business days for minor fixes or updates</li>
-                        </ul>
-                    </section>
-
-                    {/* 7 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">7. INTELLECTUAL PROPERTY</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>Ownership transferred after full payment</li>
-                            <li>Digital Core can showcase work in portfolio</li>
-                        </ul>
-                    </section>
-
-                    {/* 8 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">8. CONFIDENTIALITY</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>All data must be kept confidential</li>
-                            <li>No sharing without prior permission</li>
-                        </ul>
-                    </section>
-
-                    {/* 9 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">9. LIMITATION OF LIABILITY</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>No liability for indirect damages</li>
-                            <li>Maximum liability = fees paid</li>
-                        </ul>
-                    </section>
-
-                    {/* 10 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">10. TERMINATION</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>15 days notice required to terminate</li>
-                            <li>Client must pay for completed work</li>
-                        </ul>
-                    </section>
-
-                    {/* 11 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">11. GOVERNING LAW</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>Governed by laws of India</li>
-                        </ul>
-                    </section>
-
-                    {/* 12 */}
-                    <section>
-                        <h2 className="text-2xl font-bold mb-4">12. DATA PRIVACY & CONSENT</h2>
-                        <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                            <li>Client data is collected for service purposes only</li>
-                            <li>Data is stored securely</li>
-                            <li>No misuse of information</li>
-                        </ul>
-                    </section>
-
-                    {/* CTA */}
-                    <div className="pt-10 border-t flex flex-col items-center text-center">
-                        <h3 className="text-xl font-bold mb-4">Ready to proceed?</h3>
-                        <p className="text-gray-600 mb-8 max-w-md">
-                            Please provide your details and formal consent to accept these terms and start your journey with us.
+                    {/* Consent CTA */}
+                    <div className="pt-8 border-t border-white/10 flex flex-col items-center text-center">
+                        <span className="cyber-badge mb-3">DIGITAL SIGNATURE</span>
+                        <h3 className="text-2xl font-heading font-bold text-white mb-3">
+                            Ready to proceed?
+                        </h3>
+                        <p className="text-slate-400 mb-7 max-w-md text-sm md:text-base">
+                            Provide your details and formal consent to accept these terms and
+                            initiate onboarding.
                         </p>
                         <Button
-                            variant="primary"
+                            variant="rgb"
                             size="lg"
                             onClick={() => setIsModalOpen(true)}
-                            className="px-12 py-4 text-lg"
+                            className="px-10"
                         >
                             Accept & Consent
                         </Button>
                     </div>
-
-                </div>
+                </Card>
             </div>
 
             <ConsentModal

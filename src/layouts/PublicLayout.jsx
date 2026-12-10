@@ -4,7 +4,7 @@ import Footer from '../components/Footer';
 
 const PublicLayout = () => {
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col bg-obsidian text-slate-100 relative selection:bg-cyber-cyan/30 selection:text-white">
             <Navbar />
             <main className="flex-1">
                 <Outlet />

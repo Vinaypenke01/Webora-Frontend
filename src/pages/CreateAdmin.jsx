@@ -2,233 +2,235 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaEye, FaEyeSlash, FaUserShield, FaLock } from 'react-icons/fa';
 import api from '../../src/services/api';
+import AmbientBackground from '../components/ui/AmbientBackground';
+import Button from '../components/ui/Button';
+import Alert from '../components/ui/Alert';
 
 const CreateAdmin = () => {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  const [step, setStep] = useState(1);
-  const [loading, setLoading] = useState(false);
+    const [step, setStep] = useState(1);
+    const [loading, setLoading] = useState(false);
 
-  const [formData, setFormData] = useState({
-    username: '',
-    email: '',
-    password: '',
-    confirm_password: '',
-    otp: ''
-  });
+    const [formData, setFormData] = useState({
+        username: '',
+        email: '',
+        password: '',
+        confirm_password: '',
+        otp: '',
+    });
 
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
 
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
 
-  /* ---------------- INPUT HANDLER ---------------- */
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-    console.log(`[INPUT] ${e.target.name}:`, e.target.value);
-  };
-  // ================= ADMIN AUTH =================
+    const handleStep1Submit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError('');
+        setSuccess('');
 
+        try {
+            const res = await api.createAdminStep1({
+                username: formData.username,
+                email: formData.email,
+                password: formData.password,
+                confirm_password: formData.confirm_password,
+            });
 
+            if (res.success) {
+                setStep(2);
+                setSuccess('OTP sent to your email. Please verify.');
+            }
+        } catch (err) {
+            setError(err?.response?.data?.error || err?.error || 'Something went wrong');
+        } finally {
+            setLoading(false);
+        }
+    };
 
-  /* ---------------- STEP 1 ---------------- */
-  const handleStep1Submit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-    setSuccess('');
+    const handleStep2Submit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError('');
+        setSuccess('');
 
-    console.log('🚀 Create Admin Step 1:', formData);
+        try {
+            const res = await api.createAdminStep2({
+                username: formData.username,
+                email: formData.email,
+                password: formData.password,
+                otp: formData.otp,
+            });
 
-    try {
-      const res = await api.createAdminStep1({
-        username: formData.username,
-        email: formData.email,
-        password: formData.password,
-        confirm_password: formData.confirm_password,
-      });
+            if (res.success) {
+                setSuccess('Admin account created successfully!');
+                setTimeout(() => navigate('/admin/login'), 2000);
+            }
+        } catch (err) {
+            setError(err?.response?.data?.error || err?.error || 'Invalid OTP');
+        } finally {
+            setLoading(false);
+        }
+    };
 
-      console.log('✅ Step 1 Response:', res);
+    return (
+        <div className="min-h-screen relative bg-obsidian flex items-center justify-center px-4 py-24 overflow-hidden">
+            <AmbientBackground variant="hero" />
 
-      if (res.success) {
-        setStep(2);
-        setSuccess('OTP sent to your email. Please verify.');
-      }
-    } catch (err) {
-      console.error('❌ Step 1 Error:', err);
-      setError(err?.error || 'Something went wrong');
-    } finally {
-      setLoading(false);
-    }
-  };
+            <div className="relative z-10 w-full max-w-md rgb-border bg-obsidian-300/90 backdrop-blur-2xl rounded-3xl shadow-glow-rgb p-8">
+                <div className="flex flex-col items-center mb-6 text-center">
+                    <div className="w-14 h-14 rounded-2xl bg-cyber-cyan/15 border border-cyber-cyan/40 text-cyber-cyan flex items-center justify-center shadow-glow-cyan mb-4">
+                        <FaUserShield size={24} />
+                    </div>
+                    <h2 className="text-2xl font-heading font-bold text-white">
+                        Create Admin Account
+                    </h2>
+                    <p className="font-mono text-xs text-slate-400 mt-1">
+                        STEP 0{step} OF 02 // SECURE REGISTRATION
+                    </p>
+                </div>
 
-  /* ---------------- STEP 2 ---------------- */
-  const handleStep2Submit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-    setSuccess('');
+                {error && (
+                    <div className="mb-4">
+                        <Alert type="error" message={error} onClose={() => setError('')} />
+                    </div>
+                )}
+                {success && (
+                    <div className="mb-4">
+                        <Alert type="success" message={success} dismissible={false} />
+                    </div>
+                )}
 
-    console.log('🔐 Create Admin Step 2:', formData);
+                {step === 1 ? (
+                    <form onSubmit={handleStep1Submit} className="space-y-4">
+                        <div>
+                            <label className="block font-mono text-xs uppercase text-slate-300 mb-1.5">
+                                Username
+                            </label>
+                            <input
+                                type="text"
+                                name="username"
+                                value={formData.username}
+                                onChange={handleChange}
+                                required
+                                className="input-field"
+                                placeholder="admin_user"
+                            />
+                        </div>
 
-    try {
-      const res = await api.createAdminStep2({
-        username: formData.username,
-        email: formData.email,
-        password: formData.password,
-        otp: formData.otp,
-      });
+                        <div>
+                            <label className="block font-mono text-xs uppercase text-slate-300 mb-1.5">
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                required
+                                className="input-field"
+                                placeholder="admin@digitalcore.co.in"
+                            />
+                        </div>
 
-      console.log('✅ Step 2 Response:', res);
+                        <div>
+                            <label className="block font-mono text-xs uppercase text-slate-300 mb-1.5">
+                                Password
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    name="password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    required
+                                    className="input-field pr-11"
+                                    placeholder="••••••••"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyber-cyan"
+                                >
+                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                </button>
+                            </div>
+                        </div>
 
-      if (res.success) {
-        setSuccess('Admin account created successfully!');
-        setTimeout(() => navigate('/admin/login'), 2000);
-      }
-    } catch (err) {
-      console.error('❌ Step 2 Error:', err);
-      setError(err?.error || 'Invalid OTP');
-    } finally {
-      setLoading(false);
-    }
-  };
+                        <div>
+                            <label className="block font-mono text-xs uppercase text-slate-300 mb-1.5">
+                                Confirm Password
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type={showConfirmPassword ? 'text' : 'password'}
+                                    name="confirm_password"
+                                    value={formData.confirm_password}
+                                    onChange={handleChange}
+                                    required
+                                    className="input-field pr-11"
+                                    placeholder="••••••••"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyber-cyan"
+                                >
+                                    {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                                </button>
+                            </div>
+                        </div>
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 px-4">
-      <div className="w-full max-w-md bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-gray-100">
+                        <Button
+                            type="submit"
+                            variant="primary"
+                            size="lg"
+                            loading={loading}
+                            className="w-full mt-2"
+                        >
+                            Request OTP
+                        </Button>
+                    </form>
+                ) : (
+                    <form onSubmit={handleStep2Submit} className="space-y-5">
+                        <div>
+                            <label className="block font-mono text-xs uppercase text-slate-300 mb-1.5">
+                                Verification OTP
+                            </label>
+                            <div className="relative">
+                                <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-cyber-cyan text-sm" />
+                                <input
+                                    type="text"
+                                    name="otp"
+                                    value={formData.otp}
+                                    onChange={handleChange}
+                                    required
+                                    className="input-field pl-11 font-mono tracking-widest"
+                                    placeholder="Enter 6-digit OTP"
+                                />
+                            </div>
+                        </div>
 
-        {/* Header */}
-        <div className="flex flex-col items-center mb-6">
-          <div className="bg-indigo-600 text-white p-4 rounded-full shadow-lg mb-3">
-            <FaUserShield size={28} />
-          </div>
-          <h2 className="text-2xl font-bold text-gray-800">
-            Create Admin Account
-          </h2>
-          <p className="text-sm text-gray-500 mt-1">
-            Secure administrator registration
-          </p>
+                        <Button
+                            type="submit"
+                            variant="primary"
+                            size="lg"
+                            loading={loading}
+                            className="w-full"
+                        >
+                            Verify & Create Admin
+                        </Button>
+                    </form>
+                )}
+            </div>
         </div>
-
-        {/* Alerts */}
-        {error && (
-          <div className="mb-4 p-3 text-sm rounded-lg bg-red-50 text-red-600 border border-red-200">
-            {error}
-          </div>
-        )}
-        {success && (
-          <div className="mb-4 p-3 text-sm rounded-lg bg-green-50 text-green-600 border border-green-200">
-            {success}
-          </div>
-        )}
-
-        {/* STEP 1 */}
-        {step === 1 && (
-          <form onSubmit={handleStep1Submit} className="space-y-4">
-
-            <input
-              type="text"
-              name="username"
-              placeholder="Admin Username"
-              required
-              value={formData.username}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-            />
-
-            <input
-              type="email"
-              name="email"
-              placeholder="Email Address"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-            />
-
-            {/* Password */}
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                placeholder="Password"
-                required
-                value={formData.password}
-                onChange={handleChange}
-                className="w-full px-4 py-3 pr-12 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"
-              >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
-            </div>
-
-            {/* Confirm Password */}
-            <div className="relative">
-              <input
-                type={showConfirmPassword ? 'text' : 'password'}
-                name="confirm_password"
-                placeholder="Confirm Password"
-                required
-                value={formData.confirm_password}
-                onChange={handleChange}
-                className="w-full px-4 py-3 pr-12 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"
-              >
-                {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg transition disabled:opacity-60"
-            >
-              {loading ? 'Sending OTP...' : 'Next'}
-            </button>
-          </form>
-        )}
-
-        {/* STEP 2 */}
-        {step === 2 && (
-          <form onSubmit={handleStep2Submit} className="space-y-4">
-
-            <div className="flex items-center gap-2 text-sm text-gray-600 bg-indigo-50 p-3 rounded-lg">
-              <FaLock className="text-indigo-600" />
-              Enter the OTP sent to your email
-            </div>
-
-            <input
-              type="text"
-              name="otp"
-              placeholder="Enter OTP"
-              required
-              value={formData.otp}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 focus:outline-none"
-            />
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg transition disabled:opacity-60"
-            >
-              {loading ? 'Verifying...' : 'Verify & Create Admin'}
-            </button>
-          </form>
-        )}
-
-      </div>
-    </div>
-  );
+    );
 };
 
 export default CreateAdmin;

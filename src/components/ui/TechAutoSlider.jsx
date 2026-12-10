@@ -3,99 +3,78 @@ import * as Icons from 'react-icons/fa';
 import * as SiIcons from 'react-icons/si';
 
 const TechAutoSlider = ({ technologies = [] }) => {
-    // Filter active technologies and duplicate for seamless loop
     const activeTechs = useMemo(() => {
-        const active = technologies.filter(t => t.active);
-        return [...active, ...active, ...active]; // Triple for smoother infinite scroll
+        const active = technologies.filter((t) => t.active);
+        return [...active, ...active, ...active];
     }, [technologies]);
+
+    // Ensure dark brand colors (like #000000 for Next.js / Express) remain luminous on obsidian dark
+    const resolveGlowColor = (hex) => {
+        if (!hex) return '#00F0FF';
+        const lower = hex.toLowerCase();
+        if (lower === '#000000' || lower === '#000' || lower === '#092e20') {
+            return '#00F0FF';
+        }
+        return hex;
+    };
 
     return (
         <>
             <style>{`
                 @keyframes scroll-tech-left {
-                    0% {
-                        transform: translateX(0);
-                    }
-                    100% {
-                        transform: translateX(-33.333%);
-                    }
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-33.333%); }
                 }
 
                 .tech-infinite-scroll {
-                    animation: scroll-tech-left 30s linear infinite;
+                    animation: scroll-tech-left 32s linear infinite;
+                }
+
+                .tech-infinite-scroll:hover {
+                    animation-play-state: paused;
                 }
 
                 .tech-scroll-container {
-                    mask: linear-gradient(
-                        90deg,
-                        transparent 0%,
-                        black 5%,
-                        black 95%,
-                        transparent 100%
-                    );
-                    -webkit-mask: linear-gradient(
-                        90deg,
-                        transparent 0%,
-                        black 5%,
-                        black 95%,
-                        transparent 100%
-                    );
+                    mask: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+                    -webkit-mask: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
                 }
 
-                .tech-item {
-                    transition: transform 0.4s ease, box-shadow 0.4s ease;
-                }
-
-                .tech-item:hover {
-                    transform: translateY(-8px) scale(1.05);
-                    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
-                }
-
-                .tech-item:hover .tech-icon {
-                    transform: rotate(5deg) scale(1.1);
-                }
-
-                .tech-icon {
-                    transition: transform 0.3s ease;
+                @media (prefers-reduced-motion: reduce) {
+                    .tech-infinite-scroll {
+                        animation: none;
+                    }
                 }
             `}</style>
 
-            <div className="w-full py-16 relative overflow-hidden">
-                {/* Background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-b from-gray-50 via-white to-gray-50" />
-
-                {/* Decorative blurs */}
-                <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-
-                {/* Scrolling technologies container */}
+            <div className="w-full py-10 relative overflow-hidden">
                 <div className="relative z-10 w-full">
                     <div className="tech-scroll-container w-full">
-                        <div className="tech-infinite-scroll flex gap-8 w-max px-4">
+                        <div className="tech-infinite-scroll flex gap-5 w-max px-4">
                             {activeTechs.map((tech, index) => {
-                                const IconComponent = Icons[tech.icon] || SiIcons[tech.icon] || Icons.FaCode;
+                                const IconComponent =
+                                    Icons[tech.icon] || SiIcons[tech.icon] || Icons.FaCode;
+                                const color = resolveGlowColor(tech.color);
 
                                 return (
                                     <div
                                         key={`${tech.id}-${index}`}
-                                        className="tech-item flex-shrink-0 w-48 h-48 rounded-2xl overflow-hidden shadow-lg bg-white border border-gray-100"
+                                        className="group flex-shrink-0 w-44 h-40 rounded-2xl glass-card hover:border-cyber-cyan/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center p-5"
                                     >
-                                        <div className="w-full h-full flex flex-col items-center justify-center p-6 hover:bg-gradient-to-br hover:from-primary/5 hover:to-secondary/5">
-                                            <div
-                                                className="tech-icon w-20 h-20 flex items-center justify-center mb-4 rounded-xl"
-                                                style={{
-                                                    backgroundColor: `${tech.color}15`,
-                                                }}
-                                            >
-                                                <IconComponent
-                                                    className="text-5xl"
-                                                    style={{ color: tech.color }}
-                                                />
-                                            </div>
-                                            <p className="text-lg font-bold text-gray-800 text-center">
-                                                {tech.name}
-                                            </p>
+                                        <div
+                                            className="w-16 h-16 flex items-center justify-center mb-3 rounded-xl border border-white/10 transition-transform duration-300 group-hover:scale-110"
+                                            style={{
+                                                backgroundColor: `${color}18`,
+                                                boxShadow: `0 0 24px -6px ${color}60`,
+                                            }}
+                                        >
+                                            <IconComponent
+                                                className="text-4xl"
+                                                style={{ color }}
+                                            />
                                         </div>
+                                        <p className="font-mono text-sm font-semibold text-slate-200 group-hover:text-white text-center tracking-tight">
+                                            {tech.name}
+                                        </p>
                                     </div>
                                 );
                             })}
